@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "provenance": {
+    "level": "Local files cross-checked with existing Hugging Face download metadata; not a digital signature",
+    "metadata_origin": ".cache/huggingface/download/<filename>.metadata in the existing course-project snapshot",
+    "checked_local_date": "2026-12-09",
+    "upstream_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775",
+    "online_reverification_status": "not_completed",
+    "online_reverification_failures": [
+      "web tool could not access pinned revision API",
+      "urllib request failed with DNS getaddrinfo error"
+    ],
+    "scope": "Locks exact locally cached bytes for all seven loading inputs; does not independently prove publisher authenticity."
+  },
+  "files": {
+    "model.safetensors": {
+      "size_bytes": 988097824,
+      "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "cached_etag_algorithm": "sha256",
+      "cached_etag_matches_bytes": true
+    },
+    "config.json": {
+      "size_bytes": 659,
+      "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "0dbb161213629a23f0fc00ef286e6b1e366d180f",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    },
+    "generation_config.json": {
+      "size_bytes": 242,
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    },
+    "tokenizer_config.json": {
+      "size_bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    },
+    "tokenizer.json": {
+      "size_bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "443909a61d429dff23010e5bddd28ff530edda00",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    },
+    "vocab.json": {
+      "size_bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    },
+    "merges.txt": {
+      "size_bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "cached_hf_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "cached_hf_etag": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "cached_etag_algorithm": "git_blob_sha1",
+      "cached_etag_matches_bytes": true
+    }
+  }
+}

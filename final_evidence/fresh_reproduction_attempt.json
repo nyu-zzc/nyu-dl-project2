@@ -1,0 +1,145 @@
+{
+  "status": "completed",
+  "passed": true,
+  "phase": "completed",
+  "wrapper_sha256": "b76c6b4df932e297301ba01e527300a6897ad5eaf720a44c5fa280308fb96043",
+  "source_review_sha256": "86ab97d145e5fa933e38432e20913db27d6286ec7d3183c314cd4046117ed081",
+  "output": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final",
+  "selected_candidate": {
+    "run": "adam_small",
+    "phase": "grpo",
+    "step": 16,
+    "count": 300,
+    "correct": 291,
+    "accuracy": 0.97,
+    "by_difficulty_correct": {
+      "easy": 100,
+      "medium": 99,
+      "hard": 92
+    },
+    "by_difficulty_count": {
+      "easy": 100,
+      "medium": 100,
+      "hard": 100
+    },
+    "invalid": 0,
+    "baseline_correct": 289,
+    "gains_vs_retained289": 2,
+    "regressions_vs_retained289": 0,
+    "fixed_validation_ids": [
+      "validation_0003",
+      "validation_0156"
+    ],
+    "regressed_validation_ids": [],
+    "sft_baseline_correct": 291,
+    "gains_vs_sft291": 0,
+    "regressions_vs_sft291": 0,
+    "fixed_vs_sft291_ids": [],
+    "regressed_vs_sft291_ids": [],
+    "baseline_validation_files_sha256": {
+      "retained289": {
+        "predictions.jsonl": "b9eed4eb8aea32006b7d3de7d6b7296e97dc3f13e699015fb2c4dc115cbfce13",
+        "metrics.json": "b95a828644305b9ae27e763ff316bacf525569b312e2f0131abaaef4ebd83dbf",
+        "inference_manifest.json": "f00467a828ee989a3d38aabccfe5b1a74045608a19a652bf8fdd5b3d23191c84"
+      },
+      "sft291": {
+        "predictions.jsonl": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+        "metrics.json": "8e65aad5880788ae04a43a89f5ed9995e87d873bfb46fc40befa0f6a9035aeaf",
+        "inference_manifest.json": "e3f7cf9502f9a2efb94c4e7fd0abe9478b2d3b4c9487e6b426289d3c7fdb59b5"
+      }
+    },
+    "adapter_path": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\runs\\adam_small\\checkpoint-16",
+    "adapter_sha256": "b5300b65e44926ed57ac11ecb34e3b2d02ac80bf9bdad71f8c0c88fc3e6fecf6",
+    "adapter_config_sha256": "79089c29f9d2fa2db87bc8115f23551b81c59c47651a7e54461b72bf8cfbd55a",
+    "predictions_sha256": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+    "metrics_sha256": "c8dcaec026f82652fb9d717ed015d1f589a3aaf8c262298d5783d48ecf24005d",
+    "inference_manifest_sha256": "e7dfedb21dc177db63d5e5556ded87bf059d9fbf3bb757e6ac8b6e9c54e3031a",
+    "eligible_post_grpo_candidate": true,
+    "meets_requested_goal": true,
+    "validation_reused_for_development": true,
+    "kaggle_hidden_score": null,
+    "round": 17
+  },
+  "validation_invocations": 1,
+  "test_generation_invocations": 1,
+  "processes": [
+    {
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\project\\infer.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\adapter",
+        "--batch-size",
+        "8",
+        "--max-new-tokens",
+        "128",
+        "--repetition-penalty",
+        "1.0",
+        "--prompt",
+        "short_eq",
+        "--seed",
+        "42",
+        "--threads",
+        "8",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\validation",
+        "--evaluate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 73.39100000000326,
+      "log_sha256": "abf47ec8f047a519e1d24c6a7099944dd5eb5eb567c765d0606ff7a4923c8a1f",
+      "label": "fresh_validation"
+    },
+    {
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-u",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\project\\infer.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\adapter",
+        "--batch-size",
+        "8",
+        "--max-new-tokens",
+        "128",
+        "--repetition-penalty",
+        "1.0",
+        "--prompt",
+        "short_eq",
+        "--seed",
+        "42",
+        "--threads",
+        "8",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\test.csv",
+        "--sample-submission",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\sample_submission.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.csv"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 122.60899999999674,
+      "log_sha256": "754ae8605a195255f6b240d5b4ce182424654a861e041c0c0c709a37e39c36e6",
+      "label": "single_test"
+    }
+  ],
+  "retry_supported": false,
+  "new_training": false,
+  "elapsed_seconds": 198.78100000000268,
+  "validation_files_sha256": {
+    "predictions.jsonl": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+    "metrics.json": "b46e107b1f79a5713dba6db26266f5e0f2f46a49c1c6f9468cfe6c47ca44fee8",
+    "inference_manifest.json": "17df195b470c58ed9bb7056e85d898d1512215d7b6acb936100ef3da666426b0"
+  },
+  "submission_files_sha256": {
+    "submission.csv": "4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee",
+    "submission.jsonl": "dbb7a374adf53176d13c2ad96302b04249a4ea77147a3a269d4a6b0cf9d70500",
+    "submission.manifest.json": "5d8ff4f39698f1a72a4378d092979edc14fc8008c2b1515c027f076386609298"
+  }
+}

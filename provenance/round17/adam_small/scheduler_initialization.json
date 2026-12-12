@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "passed": true,
+  "scheduler_state_dict": {
+    "base_lrs": [
+      1e-06,
+      1e-06
+    ],
+    "last_epoch": 0,
+    "_step_count": 1,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      1e-06,
+      1e-06
+    ],
+    "lr_lambdas": [
+      {},
+      {}
+    ]
+  },
+  "trainer_global_step": 0,
+  "new_total_steps": 64,
+  "initial_learning_rates": [
+    1e-06,
+    1e-06
+  ],
+  "source_scheduler_loaded": false,
+  "placeholder_until_actual_first_gradient": false
+}

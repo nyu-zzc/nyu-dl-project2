@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "passed": true,
+  "pdf_sha256": "d610337b3b30c08663b29f2f2752f518db1a5ffc60c80638c5df2f0ce95c97d7",
+  "page_count": 6,
+  "page_limit": 8,
+  "pages": [
+    {
+      "page": 1,
+      "image_sha256": "fe8a596393f6d5a8fd20b7a89f4d5f1545ed8200eb7d51176f4a3bd5a1c3278c",
+      "observed_pass": true,
+      "review_basis": "Re-rendered changed page and directly inspected after verified URL and baseline-caption correction.",
+      "same_render_as_previous_review": false,
+      "text_bounds_pass": true
+    },
+    {
+      "page": 2,
+      "image_sha256": "0725a7dbc32ad149cca8137502408f4e6b9a021d9c79865fc7d2adc5b500a087",
+      "observed_pass": true,
+      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
+      "same_render_as_previous_review": true,
+      "text_bounds_pass": true
+    },
+    {
+      "page": 3,
+      "image_sha256": "5f4522211eabb6688ab92a53ba3341b2b85dc2ae945a9ebf93796cfcc317cc08",
+      "observed_pass": true,
+      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
+      "same_render_as_previous_review": true,
+      "text_bounds_pass": true
+    },
+    {
+      "page": 4,
+      "image_sha256": "9010c3c5110ed699e65c5ff1e8ecf425eb558fcc97c70c1ff30406030c77a28f",
+      "observed_pass": true,
+      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
+      "same_render_as_previous_review": true,
+      "text_bounds_pass": true
+    },
+    {
+      "page": 5,
+      "image_sha256": "36d09b1d902edbde304665a8265b3583e03997e81f7dc270b81138d33f261928",
+      "observed_pass": true,
+      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
+      "same_render_as_previous_review": true,
+      "text_bounds_pass": true
+    },
+    {
+      "page": 6,
+      "image_sha256": "6bfd0d05a284c0e050330ae556b33bc21b929b4bd9ddd7b6e4f3d5bc8782ccb5",
+      "observed_pass": true,
+      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
+      "same_render_as_previous_review": true,
+      "text_bounds_pass": true
+    }
+  ],
+  "public_repository_url": "https://github.com/nyu-zzc/nyu-dl-project2",
+  "public_repository_verified_by_root_connector": true,
+  "public_repository_id": 1493668784,
+  "homepage_link_annotation_verified": true,
+  "pending_placeholder_in_pdf": false,
+  "metadata_complete": true,
+  "all_changed_pages_visually_rechecked": true,
+  "figure_observed_pass": true,
+  "no_clipping_or_overflow_observed": true,
+  "no_gpu_or_inference": true,
+  "report_evidence_sha256": "5c085c94ac890a81b4f0653a9578700054d93054b723533da1deb83327b3e9c1",
+  "metadata_sha256": "7a212116687abf3b4619618791e79e074af1b9546f6fa14a29d7389ef869a50a",
+  "builder_sha256": "4d82b2ae003a6e187926cc3ffe3e0881a2f18a9afd9a1d15e6cf9fa34927e38c"
+}

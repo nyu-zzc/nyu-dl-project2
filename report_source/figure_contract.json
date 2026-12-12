@@ -1,0 +1,13 @@
+{
+  "claim": "Training rewards alone did not identify the checkpoint that retained 291 of 300 development answers.",
+  "archetype": "paired training-dynamics and checkpoint-comparison panels",
+  "backend": "python",
+  "source": "report_evidence.json / reward_source_data.csv",
+  "population": "All seven final controlled GRPO arms; all 64 rollout records per arm and all 21 scheduled validation checkpoints.",
+  "aggregation": "Each raw mean_reward is the recorded mean over 128 sampled completions. The plotted line is a non-overlapping 4-update arithmetic mean (512 completions); all 448 original values are retained in source data. Validation curves use exact correct counts out of the same 300 examples.",
+  "exclusions": "None",
+  "uncertainty": "One run per arm; no confidence intervals or significance claims. Validation was reused for development.",
+  "exports": ["figures/reward_curves.png", "figures/reward_curves.pdf", "figures/reward_curves.svg"],
+  "style": "White background, shared legend, color and line-style encodings, no raster manipulation or generated data.",
+  "causal_limit": "Online sampled trajectories diverge after updates, and intervention arms differ in regularization and optimizer state. Reward is not greedy validation accuracy."
+}

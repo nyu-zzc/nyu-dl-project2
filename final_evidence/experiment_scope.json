@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "round": 17,
+  "status": "frozen_before_gpu",
+  "objective": "Conditional original GRPO with fresh SGD first-step displacement calibration versus fresh AdamW at1e-6; target at least291/300 with unchanged inference.",
+  "preparation_is_not_execution": true,
+  "activation": {
+    "requires": "R16 actual audit completed/passed,64 updates and all three full300 validations independently rechecked; preserve all earlier failures and evidence.",
+    "round16_scope_sha256": "7328ba513d2fcc21d6e10150f793591159cbd85198d59bbd39a5d4b0a9493965",
+    "round16_evidence_helper_sha256": "d31506cd397f80d6e0b6a47389a2aea3dbd2edfe2c3aeb491431f3f2749678fa",
+    "execute_only_if_best_correct_less_than": 291,
+    "skip_if_best_correct_at_least": 291,
+    "pending_or_failed_prior_evidence": "Refuse execution; preparation is not completion.",
+    "skip_has_zero_new_optimizer_updates": true
+  },
+  "accepted_current": {
+    "correct": 289,
+    "count": 300,
+    "adapter_sha256": {
+      "adapter_model.safetensors": "27b01363f28ae20630401068deebd76e8aa33fe3a771d6a6482fb84f212df0a2",
+      "adapter_config.json": "9d03c02c379aabc72f5673223029f7da5baa77b6df4158b2330283b2b6285fc3"
+    },
+    "final_decision_sha256": "13b7d84ba3dc13318538a04555853dba6b9a02ce78a27a35695a03b75590c3c1"
+  },
+  "initializer_and_reference": {
+    "source": "round13/runs/privileged_sft/checkpoint-56",
+    "SFT_only_correct": 291,
+    "all_saved_learned_parameters": 998400,
+    "all_lora_tensors": 288,
+    "adapter_sha256": {
+      "adapter_model.safetensors": "a2aebf3615d446ec56f2e68b878ebc11fd374ee6285ae0b62cb684c23cb92afd",
+      "adapter_config.json": "416b67b37aace46cfb2501eece5fbf0cf98fb69d858dba7ccf16bda11b314ea5"
+    },
+    "SFT_manifest_sha256": "b1c84c3a9deb5293540263ecf725b0f48f4cda04b8002e60f1e410436b2a5789",
+    "SFT_checkpoint_metadata_sha256": "71152c87971716855afc02df7f034d247fd33bfa7c1a185fce43cda372cb7c2e",
+    "SFT_validation_predictions_sha256": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+    "teacher": "Independent frozen copy of exactly this own SFT56 initializer; original question-only short_eq context",
+    "optimizer": "Fresh optimizer for each arm; no SFT optimizer file read or state handoff."
+  },
+  "arms": [
+    {
+      "name": "sgd_matched",
+      "optimizer": "sgd",
+      "momentum": 0.0,
+      "dampening": 0.0,
+      "nesterov": false,
+      "weight_decay": 0.0,
+      "adam_reference_lr": 1e-06,
+      "learning_rate": "Calibrated once from first real clipped gradient; fixed initial eta then linear64"
+    },
+    {
+      "name": "adam_small",
+      "optimizer": "adamw",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": false,
+      "adam_reference_lr": 1e-06,
+      "learning_rate": 1e-06
+    }
+  ],
+  "grpo": {
+    "steps": 64,
+    "save_steps": 16,
+    "validation_steps": [
+      16,
+      32,
+      64
+    ],
+    "seed": 2102,
+    "group_size": 8,
+    "completions_per_update": 128,
+    "micro_batch": 8,
+    "gradient_accumulation_steps": 16,
+    "num_iterations": 1,
+    "learning_rate": 1e-06,
+    "temperature": 1.2,
+    "top_p": 1.0,
+    "top_k": null,
+    "repetition_penalty": 1.0,
+    "max_prompt_tokens": 128,
+    "max_completion_tokens": 128,
+    "mask_truncated_completions": false,
+    "training_eos_token_id": 151645,
+    "epsilon": 0.2,
+    "epsilon_high": 0.2,
+    "loss_type": "grpo",
+    "scale_rewards": true,
+    "reward_values": [
+      0.0,
+      0.05,
+      0.25,
+      1.0
+    ],
+    "reward_definition": "Unchanged established score_completion with official exact parser and provided train labels",
+    "optimizer": "Arm-specific fresh SGD or fresh AdamW; linear64,warmup0,max_grad_norm1; no inherited states",
+    "dropout_disabled": true,
+    "all998400LoRAtrainable": true,
+    "base_frozen": true,
+    "beta": 0.02,
+    "dense_weight": 0.0
+  },
+  "data": {
+    "official_train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+    "train_count": 1800,
+    "teacher_context": "Only unchanged original short_eq question and actual native prefix; no appended answer/hint/demonstration",
+    "no_new_SFT": true,
+    "no_new_questions_process_targets_or_external_teacher": true,
+    "validation_only_for_predeclared_evaluation_and_selection": true,
+    "test_never_used_for_selection_or_training": true
+  },
+  "formula": {
+    "per_token": "-min(r*A,clip(r,1-.2,1+.2)*A) + .02*(exp(logq_T-logp_T)-(logq_T-logp_T)-1)",
+    "p_and_q_temperature": 1.2,
+    "reduction": "Unchanged TRL GRPO: per-completion active-token mean, then completion mean; prompts/pads excluded and native EOS retained.",
+    "dense_term": false,
+    "q_detached": true,
+    "optimizer_change_only": "Preserve the original GRPO rewards,advantages,source schedule,loss and frozen reference; compare optimizer recipes."
+  },
+  "final_inference": {
+    "prompt": "original short_eq",
+    "greedy": true,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "max_new_tokens": 128,
+    "batch_size": 8,
+    "seed": 42,
+    "parser": "unchanged official FINAL",
+    "privileged_context": false,
+    "inference_ensemble_or_external_computation": false
+  },
+  "final_selection": {
+    "order": "Highest full300 correct, hard correct, fewer invalid, declared arm order, earlier checkpoint",
+    "goal_correct_at_least": 291,
+    "promote_only_at_least": 291,
+    "if_best290": "Record improvement over289 but goal remains unmet; retain current accepted289 and continue only through a separately declared method",
+    "fresh_acceptance": "Only after all planned stages/actual audits complete, reload selected saved adapter and require identical full300 native outputs before one600 test generation; preserve INVALID outputs"
+  },
+  "pairing": {
+    "same_SFT56_initializer_reference_seed_and_source_schedule": true,
+    "actual_first128_native_required_against": [
+      "round13/runs/privileged_sft_grpo"
+    ],
+    "compare": [
+      "source identity",
+      "expression",
+      "provided label",
+      "native completion IDs",
+      "native text",
+      "official parsed answer",
+      "reward",
+      "standardized advantage"
+    ],
+    "later_rollout_texts_not_assumed_identical": true,
+    "also_compare_new_arms_first128": true
+  },
+  "evidence": {
+    "required": [
+      "All8192 native IDs/text/parser/reward/source schedule and token ratios/logps per arm",
+      "All64 actual optimizer updates,live gradient clipping,actual LR and named optimizer state coverage per arm",
+      "Frozen base/reference and998400 trainable LoRA parameters with288 tensors",
+      "SGD first pre-step CPU reference clone/gradient/eta/calibration receipt and actual first-update displacement",
+      "Checkpoint16/32/48/64 optimizer,scheduler,adapter and source/evidence hashes",
+      "Measured first128 native equality to historical R13 control and between new arms"
+    ],
+    "actual_reports": [
+      "actual_sgd_matched_audit.json",
+      "actual_adam_small_audit.json"
+    ],
+    "all_raw_completions_preserved": true,
+    "limits": "No independent reconstruction of unavailable model-forward probabilities or all per-step gradient vectors. Optimizer calibration is checked from saved diagnostic evidence,source and checkpoint state."
+  },
+  "execution": {
+    "order": [
+      "sgd_matched",
+      "adam_small"
+    ],
+    "new_optimizer_updates_if_activated": 128,
+    "new_full300_checkpoint_evaluations_if_activated": 6,
+    "validation_steps": [
+      16,
+      32,
+      64
+    ],
+    "sft_updates": 0,
+    "prior_training_counted_as_new": false,
+    "source_lock": "Exclusive execution_lock only after complete R16 gate and independent source/CPU review. All previous sources and evidence remain unchanged."
+  },
+  "limits": [
+    "Preparation is not execution or a positive/negative result. If R16 meets291,skip both arms with zero newGPU work.",
+    "SGD and AdamW differ in adaptive preconditioning and moment history; this comparison does not isolate momentum alone.",
+    "Only the initial SGD update-norm target is calibrated to fresh AdamW1e-6; no claim of matched subsequent or total update budget.",
+    "Historical AdamW1e-5 is reused,not rerun; one seed and repeatedly reused development validation are limitations.",
+    "The counterfactual Adam clone consumes CPU work but no new model forwards,questions,labels or live optimizer updates.",
+    "No SFT state or denseKL term is used; independent frozen same-SFT56 reference remains the original sampled beta0.02 penalty.",
+    "No guarantee of291 or hidden-test improvement."
+  ],
+  "optimizer_calibration": {
+    "arm": "sgd_matched",
+    "when": "Only the first actual optimizer pre-step, after the ordinary16-microbatch accumulation and max_grad_norm1 clipping; those same gradients update SGD step1.",
+    "no_extra_model_forward_or_rollout": true,
+    "no_validation_or_test_reads": true,
+    "no_optimizer_state_inherited": true,
+    "source": "All288 FP32 LoRA parameter values and corresponding real clipped gradients, detached CPU clones",
+    "reference": "One real torch.optim.AdamW step on isolated CPU FP32 clones with lr1e-6,betas(0.9,0.999),eps1e-8,weight_decay0,amsgradFalse and empty initial state",
+    "formula": "eta = L2(theta_clone_after_AdamW - theta_clone_before) / L2(real_clipped_gradient)",
+    "record": "Initial values and clipped-gradient hashes/norm, named288 coverage, reference actual parameter-displacement L2, eta, actual first SGD displacement L2, rounding discrepancy and fresh scheduler state",
+    "failure": "Reject zero/nonfinite gradient norm,zero/nonfinite reference displacement or nonpositive/nonfinite eta; no fallback tuned from validation.",
+    "after_calibration": "Set both SGD group learning rates and scheduler base_lrs/initial_lrs to eta before actual step1; linear64 then uses eta*(1-k/64) after step k. Later gradients do not recalibrate eta.",
+    "first_step_match_limit": "Scalar calibration targets the first-step Euclidean displacement from the available clipped gradient. Actual FP32 SGD subtraction is rounded and must be measured, not assumed exactly equal. Directions and later cumulative displacement are not matched.",
+    "calibration_reference_is_not_training": "The isolated CPU AdamW clone is a diagnostic counterfactual step, not a live optimizer update or extra model training step."
+  },
+  "historical_control": {
+    "run": "round13/runs/privileged_sft_grpo",
+    "manifest_sha256": "50f04c78f5630c757102fd21e9fe357498d2c89c62a693976791b9a50dcfd013",
+    "actual_audit_sha256": "b7b5d65417ea68fb79226e40e06a84588aa132b56407a5aad5c1a600d7c87b55",
+    "sampled_beta": 0.02,
+    "dense_weight": 0.0,
+    "full300_results": {
+      "16": 289,
+      "32": 287,
+      "64": 288
+    },
+    "newly_rerun": false,
+    "same_initializer_reference_seed_recipe": true,
+    "pairing": "Verify first128 native completions and source schedule from actual evidence; later generated texts are not assumed identical.",
+    "difference": "Both new arms use fresh optimizer state. Historical AdamW lr1e-5 is reused; adam_small changes LR to1e-6, while sgd_matched changes adaptive update geometry and matches only the first-step reference displacement to fresh AdamW1e-6."
+  },
+  "literature_basis": {
+    "primary_url": "https://arxiv.org/abs/2602.07729v2",
+    "scope_of_use": "Motivation for examining optimizer geometry and retention; the cited full-finetuning setting is not equivalent to this LoRA experiment. This is a local optimizer experiment, not a claimed full paper reproduction."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "passed": true,
+  "original_sha256": "82c8cb8f645c06ce4f7db467045151ed66ebc60a2787ac76b22ab1dee1b6ef4b",
+  "portable_sha256": "c17821eeed7527bc332fe4be635c164d8b25bb72023ffb8975e3cb93460666fd",
+  "contract_sha256": "71ad4074679aa98297a03b187ada08a3d4c70a5d5fdce8ac6ef76c1eeb9a75f2",
+  "changed_top_level_function_or_class_AST": [
+    "verify_activation"
+  ],
+  "unchanged_function_class_count": 19,
+  "main_AST_unchanged": true,
+  "new_portable_GPU_training": false,
+  "historical_source_modified": false,
+  "limitation": "Only the historical activation gate is replaced. Original 622-file history audit is not rerun; bundled-input provenance is checked explicitly."
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "round": 13,
+  "status": "frozen_before_gpu",
+  "date": "2026-12-11",
+  "activation": "Run only if no eligible Round12 post-GRPO candidate strictly exceeds288 AND completed accepted288 FP32 check does not exceed288. Preparation alone is not executed training.",
+  "objective": "Test dense answer-conditioned own-teacher probability targets as a different mechanism for residual higher-place errors, then genuine GRPO.",
+  "rules_interpretation": "The exact course handout allows optional supervised warm start on provided train questions/answers only. Forward KL to detached own-model distributions is soft-target CE for student gradients. Use only official original train1800 and its supplied answers, own prescribed Qwen checkpoint, no external teacher/data/new arithmetic question/solver/process label. This is our interpretation of allowed SFT, not an organizer confirmation specifically naming self-distillation. Separate SFT-only and required GRPO results.",
+  "inspiration": [
+    {
+      "name": "OPSD",
+      "url": "https://arxiv.org/html/2601.18734v4"
+    },
+    {
+      "name": "SDPO",
+      "url": "https://arxiv.org/html/2601.20802v2"
+    }
+  ],
+  "difference_from_papers": "Permanent frozen accepted288 teacher; final integer-only feedback; greedy128 current-student trajectories; full-vocab forward KL warm-start. Not exact OPSD/SDPO reproduction or test-time adaptation.",
+  "initializer": {
+    "weights_sha256": "2765f6b64a513f66a26e070a0d44af84efd387d7cf06637f27464a6b6ffd7b1f",
+    "config_sha256": "24d73f4d441572112012e19447d1799244cdeec1bb27d5a54da0d11976aadf55",
+    "all_saved_learned_parameters": 998400,
+    "all_lora_tensors": 288,
+    "base_frozen": true
+  },
+  "arms": [
+    {
+      "name": "direct_grpo_control",
+      "sft": false,
+      "initializer": "accepted288",
+      "purpose": "Same initializer and GRPO recipe without answer-conditioned SFT; different compute and SFT exposure, not equal-budget end-to-end."
+    },
+    {
+      "name": "privileged_sft_grpo",
+      "sft": true,
+      "initializer": "accepted288",
+      "teacher": "independent frozen accepted288 copy throughout SFT; not disabled-adapter base"
+    }
+  ],
+  "sft": {
+    "seed": 2101,
+    "epochs": 1,
+    "source_order": "random.Random(2101).shuffle official1800 indices once",
+    "effective_batch": 16,
+    "micro_batch": 2,
+    "steps": 113,
+    "last_batch": 8,
+    "lr": 0.00001,
+    "optimizer": "AdamW .9/.999 eps1e-8 wd0 clip1",
+    "scheduler": "linear factor1-(step-1)/113",
+    "student_prompt": "unchanged short_eq question-only",
+    "teacher_prompt": "same short_eq user message plus newline then: The correct final answer for this training question is {answer}. Use this answer as feedback when choosing the calculation.",
+    "sampling": "current student before each update, eval mode, greedy128, preserve native firstEOS-inclusive IDs; truncated128 kept; no text retokenization",
+    "loss": "sum active tokens sum full model vocab151936 q_teacher*(logq_teacher-logp_student) / all completion tokens of effective batch; teacher detached; prompt/pad excluded; causal positions independently aligned by prompt lengths",
+    "save_and_full300_evaluate": [
+      28,
+      56,
+      113
+    ],
+    "never_train_on_validation_or_test": true
+  },
+  "sft_selection": "highest full300 correct; ties highest hard correct, fewer invalid, earlieststep. Always proceed to mandatory GRPO of selectedSFT if activated; warm-start alone is not eligible final model.",
+  "grpo": {
+    "steps": 64,
+    "mu": 1,
+    "seed": 2102,
+    "group_size": 8,
+    "completions_per_update": 128,
+    "micro_batch": 8,
+    "accumulation": 16,
+    "lr": 0.00001,
+    "temperature": 1.2,
+    "beta": 0.02,
+    "scale_rewards": true,
+    "loss": "standard TRL0.18.1 GRPO",
+    "reference": "independent frozen copy of each arm's GRPO initializer",
+    "reward": "same established 1/.05/.25/0 outcome reward",
+    "save_and_full300_evaluate": [
+      16,
+      32,
+      64
+    ]
+  },
+  "final_inference": {
+    "prompt": "originalshort_eq",
+    "parser": "unchanged official",
+    "greedy": true,
+    "beams": 1,
+    "return_sequences": 1,
+    "max_new_tokens": 128,
+    "batch_size": 8,
+    "seed": 42,
+    "teacher_answer_context": false,
+    "external_computation": false
+  },
+  "final_selection": "best eligible post-GRPO fromR12/R13 vsaccepted288; replace onlystrict>288 and fresh saved-model full300 identical predictions; then single final600 testgeneration.",
+  "limitations": [
+    "No theorem or paper guarantees benefit at0.5B; weak teacher may copy answer or rationalize bad prefixes.",
+    "Dense distribution targets can change formatting more than arithmetic.",
+    "Native wrong prefixes are not correct process labels; no intermediate arithmetic verification.",
+    "Single seed and repeated300 development evaluations; no hidden-score/generalization claim.",
+    "Direct GRPO baseline omits SFT; isolates complete warm-start addition, not privilege-only matched KL control."
+  ]
+}

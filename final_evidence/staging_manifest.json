@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "new_inference": false,
+  "new_training": false,
+  "source_final": "round17/adam_small/checkpoint-16",
+  "validation": {
+    "correct": 291,
+    "count": 300
+  },
+  "files": [
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\adapter\\adapter_model.safetensors",
+      "destination": "adapter/adapter_model.safetensors",
+      "sha256": "b5300b65e44926ed57ac11ecb34e3b2d02ac80bf9bdad71f8c0c88fc3e6fecf6",
+      "bytes": 4030632
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\adapter\\adapter_config.json",
+      "destination": "adapter/adapter_config.json",
+      "sha256": "79089c29f9d2fa2db87bc8115f23551b81c59c47651a7e54461b72bf8cfbd55a",
+      "bytes": 1044
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.csv",
+      "destination": "submission.csv",
+      "sha256": "4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee",
+      "bytes": 8800
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\fresh_execution_plan.json",
+      "destination": "final_evidence/fresh_execution_plan.json",
+      "sha256": "031d250aed5bda33321dbdbd7034e9dfd9804b3769abadd9e53c202577a25380",
+      "bytes": 163767
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\fresh_native_comparison.json",
+      "destination": "final_evidence/fresh_native_comparison.json",
+      "sha256": "b99e4aa1c3e97f391c5637791c8fcea438d79931b048ffc927bc9678fd6f32f0",
+      "bytes": 381
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\fresh_reproduction_receipt.json",
+      "destination": "final_evidence/fresh_reproduction_receipt.json",
+      "sha256": "f7706d0e64c61c3764b6cbddcc7f3131baab2c9b39c0a3759d55bbce69cd7ab2",
+      "bytes": 4265
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\fresh_validation.log",
+      "destination": "final_evidence/fresh_validation.log",
+      "sha256": "abf47ec8f047a519e1d24c6a7099944dd5eb5eb567c765d0606ff7a4923c8a1f",
+      "bytes": 1301
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\fresh_validation.process.json",
+      "destination": "final_evidence/fresh_validation.process.json",
+      "sha256": "8054f748078dd58a1f2c4d87425fb6612063f9a71d35b52900d44f0c33a2365e",
+      "bytes": 1176
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\single_test.log",
+      "destination": "final_evidence/single_test.log",
+      "sha256": "754ae8605a195255f6b240d5b4ce182424654a861e041c0c0c709a37e39c36e6",
+      "bytes": 898
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\single_test.process.json",
+      "destination": "final_evidence/single_test.process.json",
+      "sha256": "b9725eb540d952b9833b28d292d50c026382341a56e7baa8ec00ffb2723d4ae6",
+      "bytes": 1277
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.csv",
+      "destination": "final_evidence/submission.csv",
+      "sha256": "4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee",
+      "bytes": 8800
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.jsonl",
+      "destination": "final_evidence/submission.jsonl",
+      "sha256": "dbb7a374adf53176d13c2ad96302b04249a4ea77147a3a269d4a6b0cf9d70500",
+      "bytes": 124219
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.manifest.json",
+      "destination": "final_evidence/submission.manifest.json",
+      "sha256": "5d8ff4f39698f1a72a4378d092979edc14fc8008c2b1515c027f076386609298",
+      "bytes": 3087
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\validation\\inference_manifest.json",
+      "destination": "final_evidence/validation/inference_manifest.json",
+      "sha256": "17df195b470c58ed9bb7056e85d898d1512215d7b6acb936100ef3da666426b0",
+      "bytes": 2823
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\validation\\metrics.json",
+      "destination": "final_evidence/validation/metrics.json",
+      "sha256": "b46e107b1f79a5713dba6db26266f5e0f2f46a49c1c6f9468cfe6c47ca44fee8",
+      "bytes": 1360
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\validation\\predictions.jsonl",
+      "destination": "final_evidence/validation/predictions.jsonl",
+      "sha256": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+      "bytes": 76442
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\independent_fresh_acceptance.json",
+      "destination": "final_evidence/independent_fresh_acceptance.json",
+      "sha256": "39d97f60958c5ad8c5aa08bcd72da78cca2b63bbbd996bb2f27b8b62cee498e3",
+      "bytes": 3764
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\independent_validation_deltas.json",
+      "destination": "final_evidence/independent_validation_deltas.json",
+      "sha256": "a7066089e55502e15a778e5e733331ff36b7be583331c51b078cf26282fe78ca",
+      "bytes": 9556
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\actual_adam_small_audit.json",
+      "destination": "final_evidence/actual_adam_small_audit.json",
+      "sha256": "d08051fccce1a6344dd3f0f171dc3765c44b561408f42425a8f3b919b8150135",
+      "bytes": 3684863
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\fresh_reproduction_attempt.json",
+      "destination": "final_evidence/fresh_reproduction_attempt.json",
+      "sha256": "218464d6dce7af8280e8605657454bec1d477db1b7ea4122263379aa664b628c",
+      "bytes": 6217
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\DELIVERY_ZH.txt",
+      "destination": "final_evidence/DELIVERY_ZH.txt",
+      "sha256": "320fff0f8eeb3e079deb0e05b64e98762c64c152f55a91ad6b4de21f6f9f2873",
+      "bytes": 4025
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\experiment_scope.json",
+      "destination": "final_evidence/experiment_scope.json",
+      "sha256": "dbbaf674a6f075c4dceb39c84c7ff714e9069ec640c6fd7e5a4cc1d9e005a060",
+      "bytes": 11803
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\actual_results_summary.json",
+      "destination": "final_evidence/actual_results_summary.json",
+      "sha256": "e101537c8c31ede03c5e9d219ff24467de8792c38482d386e57e28ae671c0c79",
+      "bytes": 122808
+    },
+    {
+      "source": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\outputs\\Zicheng_Zhou_Project2_Round17.independent_audit.json",
+      "destination": "final_evidence/history_archive_independent_audit.json",
+      "sha256": "a3f014c91dc4e04c1c6070ceeab64a8065c19df5bc93b53013502b87e9d4c4d7",
+      "bytes": 5827
+    }
+  ]
+}

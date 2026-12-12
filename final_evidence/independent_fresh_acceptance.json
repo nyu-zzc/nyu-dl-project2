@@ -1,0 +1,88 @@
+{
+  "status": "completed",
+  "passed": true,
+  "auditor_sha256": "af0837b290bf91c1d637fc2c2d1f5c00537f10bf3ae6e68c57149d7c9c1ee450",
+  "scope_sha256": "dbbaf674a6f075c4dceb39c84c7ff714e9069ec640c6fd7e5a4cc1d9e005a060",
+  "selected": {
+    "run": "adam_small",
+    "step": 16
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "79089c29f9d2fa2db87bc8115f23551b81c59c47651a7e54461b72bf8cfbd55a",
+    "adapter_model.safetensors": "b5300b65e44926ed57ac11ecb34e3b2d02ac80bf9bdad71f8c0c88fc3e6fecf6"
+  },
+  "saved_parameters": 998400,
+  "saved_tensor_count": 288,
+  "fresh_validation": {
+    "count": 300,
+    "correct": 291,
+    "accuracy": 0.97,
+    "by_difficulty_correct": {
+      "easy": 100,
+      "medium": 99,
+      "hard": 92
+    },
+    "invalid": 0,
+    "nine_fields_identical": true,
+    "fields": [
+      "id",
+      "expression",
+      "difficulty",
+      "generated_text",
+      "parsed_answer",
+      "reference_answer",
+      "correct",
+      "valid_format",
+      "completion_tokens_including_eos"
+    ]
+  },
+  "comparison_to_accepted289": {
+    "baseline_predictions_sha256": "b9eed4eb8aea32006b7d3de7d6b7296e97dc3f13e699015fb2c4dc115cbfce13",
+    "fixed_ids": [
+      "validation_0003",
+      "validation_0156"
+    ],
+    "regressed_ids": []
+  },
+  "submission": {
+    "count": 600,
+    "invalid": 0,
+    "ids_order_exact": true,
+    "official_parser_recomputed": true,
+    "native_INVALID_preserved": true,
+    "csv_sha256": "4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee",
+    "traces_sha256": "dbb7a374adf53176d13c2ad96302b04249a4ea77147a3a269d4a6b0cf9d70500"
+  },
+  "producer_chain": {
+    "validation_invocations": 1,
+    "test_generation_invocations": 1,
+    "retries": 0,
+    "all_bound_input_files_rehashed": 683,
+    "ordered_successful_processes": 2
+  },
+  "evidence_sha256": {
+    "fresh_reproduction_attempt.json": "218464d6dce7af8280e8605657454bec1d477db1b7ea4122263379aa664b628c",
+    "final\\fresh_reproduction_receipt.json": "f7706d0e64c61c3764b6cbddcc7f3131baab2c9b39c0a3759d55bbce69cd7ab2",
+    "final\\fresh_execution_plan.json": "031d250aed5bda33321dbdbd7034e9dfd9804b3769abadd9e53c202577a25380",
+    "final\\fresh_native_comparison.json": "b99e4aa1c3e97f391c5637791c8fcea438d79931b048ffc927bc9678fd6f32f0",
+    "final\\validation\\predictions.jsonl": "49ce53715380662bcdd3cd686fb6576efbe145013b032793566014497d29657a",
+    "final\\validation\\metrics.json": "b46e107b1f79a5713dba6db26266f5e0f2f46a49c1c6f9468cfe6c47ca44fee8",
+    "final\\validation\\inference_manifest.json": "17df195b470c58ed9bb7056e85d898d1512215d7b6acb936100ef3da666426b0",
+    "final\\submission.csv": "4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee",
+    "final\\submission.jsonl": "dbb7a374adf53176d13c2ad96302b04249a4ea77147a3a269d4a6b0cf9d70500",
+    "final\\submission.manifest.json": "5d8ff4f39698f1a72a4378d092979edc14fc8008c2b1515c027f076386609298"
+  },
+  "GPU_used": false,
+  "model_or_inference_launched": false,
+  "build_launched": false,
+  "final_files_modified": false,
+  "expressions_evaluated": false,
+  "test_answers_computed_or_corrected": false,
+  "kaggle_hidden_score": null,
+  "limits": [
+    "Native token IDs are not saved by the fixed inference entrypoint; audit compares all recorded nine native fields and generated text, and verifies recorded token lengths/source.",
+    "Single-generation evidence is the signed producer/control flow plus ordered receipts/log hashes; this audit does not independently observe OS process history.",
+    "ZIP member audit is a separate pending task after the root builds the archive.",
+    "This reused development validation accuracy is not a hidden Kaggle score."
+  ]
+}

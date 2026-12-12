@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "passed": true,
+  "notebook_sha256": "cf0dde09c4aa28924158b1a4916a1616deaf206a93ce125b28e1147ec4f9f148",
+  "actual_CPU_cells": 3,
+  "GPU_used": false,
+  "model_loaded": false,
+  "submission_regenerated": false,
+  "executions": [
+    {
+      "cell": 1,
+      "source_sha256": "a3a1d5a640e1f7363000357755d85bb525d0f4d226c14d26615f10189e1e8c53",
+      "stdout": "Final validation: 291/300 = 97.00%\n  easy: 100/100\n  medium: 99/100\n  hard: 92/100\nInvalid answers: 0\nFresh saved-adapter native outputs identical: True\nHidden Kaggle score: not claimed\n"
+    },
+    {
+      "cell": 2,
+      "source_sha256": "1699d1253c347445cd7590bbb65b2dda77dc7b0c07db567ea7c09db9a42be0cd",
+      "stdout": "Selected: R17 adam_small checkpoint-16 after R13 privileged_sft checkpoint-56\nAll trainable/saved LoRA parameters: 998400\nBase weights frozen: True\nOriginal completed SFT updates: 113\nOriginal completed GRPO updates: 64\nSFT validation at 28/56/113: [287, 291, 291]\nGRPO validation at 16/32/64: [291, 289, 290]\nSFT-only already reached 291; selected post-GRPO model preserves this result.\nPortable wrapper GPU retrained: False\n"
+    },
+    {
+      "cell": 3,
+      "source_sha256": "c4d43f5b2810843bc37048ef443123f54026ccaf8b47ad816e72f5645bd30605",
+      "stdout": "adapter_config.json: 79089c29f9d2fa2db87bc8115f23551b81c59c47651a7e54461b72bf8cfbd55a\nadapter_model.safetensors: b5300b65e44926ed57ac11ecb34e3b2d02ac80bf9bdad71f8c0c88fc3e6fecf6\nsubmission.csv: 4b1cb58aa9ccb312a69fb6d21d4eaf4bcafdc7aaa226f0ef3104ec9842be6aee\nExisting test rows: 600\nRecorded test-generation invocations: 1\nNo test-generation invocation was made by this notebook.\n"
+    }
+  ]
+}

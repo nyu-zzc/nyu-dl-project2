@@ -1,0 +1,28 @@
+{
+  "status": "frozen_before_any_training",
+  "source_sha256": {
+    "project\\base_snapshot_manifest.json": "5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9",
+    "project\\common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "project\\infer.py": "185cba26d2f4d89056702e0186232ae1ff1923e7b211cb4806a7553ee8e2d9fd",
+    "project\\official\\reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+    "project\\snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "project\\tests\\test_privileged_sft.py": "648bdf27ac8dc8fd829ccde1eaf6f16549876c6a369432f6aebc7d8f741a9d4d",
+    "project\\train_continuation_grpo.py": "b9e10f2d11c15aafd443a9490402c84b3051b9e4826223a0f787f84054d40b8a",
+    "project\\train_coverage.py": "82f37137d283c0e15145a7dc033a8692c79a345f7cec0ce877888d826db6fb9f",
+    "project\\train_privileged_sft.py": "d813ecd27b065ffc04311e203fe67c7545b3f83705a7afffd4758fdf7fe9d6d1",
+    "project\\train_reuse_grpo.py": "b82e0e1d7250462b688ec66cde56cc56d5a68851a9121c329f091f2cad267ba1",
+    "run_experiment.py": "1f30552d364a6e1e40337e16d094f3d99e38cd89feb9af4dbc9b6d9a7ec85481",
+    "evaluate_checkpoint.py": "f46404ad8447cc2a0fca78bc3446692c5f72786c8110c02460e7cc3ac429334e",
+    "experiment_scope.json": "e83e1f0a5602334b70f9a0cecf2d7714eac164062d678710353e80fb02fbc47f"
+  },
+  "activation_evidence": {
+    "round12_execution_sha256": "86ea4579035e1bf9113df1153862e1f2145fa213c14ea8272f8c9560fb49d2cc",
+    "round12_results_sha256": "997781fab973096c8cd8fcd35e718bbfcd75ad8850d5bacf95144db2fd411a09",
+    "fp32_audit_sha256": "f540ff539f24078f61fbdddea192943b34dcc1c17189c39a498ff8b90effcef6"
+  },
+  "execution_order": [
+    "privileged_sft",
+    "privileged_sft_grpo",
+    "direct_grpo_control"
+  ]
+}

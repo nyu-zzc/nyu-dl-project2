@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "passed": true,
+  "cpu_tests": 6,
+  "cwd": "C:/Users/limerance/Documents/Codex",
+  "no_gpu_training_inference": true,
+  "results": [
+    {
+      "stage": "unit_tests",
+      "chunk_id": "3203be",
+      "wall_time_seconds": 0.6571771,
+      "exit_code": 0,
+      "original_token_count": 274,
+      "output": "test_bundle_tamper_and_escape_rejected (test_replay_contract.ReplayContractTests.test_bundle_tamper_and_escape_rejected) ... ok\r\ntest_commands_preserve_recipe_and_never_reference_test (test_replay_contract.ReplayContractTests.test_commands_preserve_recipe_and_never_reference_test) ... ok\r\ntest_execution_plan_rejects_wrong_arm_and_arguments_before_inputs (test_replay_contract.ReplayContractTests.test_execution_plan_rejects_wrong_arm_and_arguments_before_inputs) ... ok\r\ntest_only_historical_activation_function_changed (test_replay_contract.ReplayContractTests.test_only_historical_activation_function_changed) ... ok\r\ntest_original_inference_sources_and_fixed_initializers_are_pinned (test_replay_contract.ReplayContractTests.test_original_inference_sources_and_fixed_initializers_are_pinned) ... ok\r\ntest_relocated_spec_keeps_exact_lineage_not_absolute_original_path (test_replay_contract.ReplayContractTests.test_relocated_spec_keeps_exact_lineage_not_absolute_original_path) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.145s\r\n\r\nOK\r\n"
+    },
+    {
+      "stage": "grpo_dry_run",
+      "chunk_id": "b5deda",
+      "wall_time_seconds": 3.9291656,
+      "exit_code": 0,
+      "original_token_count": 324,
+      "output": "{\r\n  \"status\": \"cpu_preflight_passed\",\r\n  \"stage\": \"grpo\",\r\n  \"verified_inputs\": {\r\n    \"bundle_lock_sha256\": \"0db28b25336d3be659b54d5f155f699740bcce1744f0f106f1c51fbfbe227be5\",\r\n    \"train_sha256\": \"091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6\",\r\n    \"model_directory\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-06\\\\wa\\\\work\\\\models\\\\Qwen2.5-0.5B-Instruct\",\r\n    \"data_directory\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-06\\\\wa\\\\work\\\\data\",\r\n    \"initializer\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-09\\\\https-www-kaggle-com-competitions-nyu\\\\work\\\\upload97\\\\repo\\\\initializers\\\\privileged_sft\\\\checkpoint-56\",\r\n    \"base_snapshot_manifest_sha256\": \"5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9\",\r\n    \"validation_or_test_used_for_optimization\": false\r\n  },\r\n  \"runner_sha256\": \"3a8045796ee488adb5f36c143c91d38be1d3a1ddc0eeb2f7b05e4f363beb7938\",\r\n  \"gpu_used\": false,\r\n  \"base_model_loaded\": false,\r\n  \"training_or_inference_executed\": false,\r\n  \"output_created\": false,\r\n  \"original_history_audit_reexecuted\": false,\r\n  \"scope\": \"Exact bundled checkpoint and mathematical recipe; new explicit portable provenance gate.\",\r\n  \"next\": \"Add --execute to this same command for GPU training and validation; no test generation.\"\r\n}\r\n"
+    },
+    {
+      "stage": "sft_dry_run",
+      "chunk_id": "e14fc7",
+      "wall_time_seconds": 8.9071057,
+      "exit_code": 0,
+      "original_token_count": 322,
+      "output": "{\r\n  \"status\": \"cpu_preflight_passed\",\r\n  \"stage\": \"sft\",\r\n  \"verified_inputs\": {\r\n    \"bundle_lock_sha256\": \"0db28b25336d3be659b54d5f155f699740bcce1744f0f106f1c51fbfbe227be5\",\r\n    \"train_sha256\": \"091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6\",\r\n    \"model_directory\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-06\\\\wa\\\\work\\\\models\\\\Qwen2.5-0.5B-Instruct\",\r\n    \"data_directory\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-06\\\\wa\\\\work\\\\data\",\r\n    \"initializer\": \"C:\\\\Users\\\\limerance\\\\Documents\\\\Codex\\\\2026-12-09\\\\https-www-kaggle-com-competitions-nyu\\\\work\\\\upload97\\\\repo\\\\initializers\\\\accepted288\\\\adapter\",\r\n    \"base_snapshot_manifest_sha256\": \"5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9\",\r\n    \"validation_or_test_used_for_optimization\": false\r\n  },\r\n  \"runner_sha256\": \"3a8045796ee488adb5f36c143c91d38be1d3a1ddc0eeb2f7b05e4f363beb7938\",\r\n  \"gpu_used\": false,\r\n  \"base_model_loaded\": false,\r\n  \"training_or_inference_executed\": false,\r\n  \"output_created\": false,\r\n  \"original_history_audit_reexecuted\": false,\r\n  \"scope\": \"Exact bundled checkpoint and mathematical recipe; new explicit portable provenance gate.\",\r\n  \"next\": \"Add --execute to this same command for GPU training and validation; no test generation.\"\r\n}\r\n"
+    }
+  ],
+  "limitation": "New portable execution wrapper has not been GPU retrained. Historical 622-file activation audit is not reexecuted."
+}

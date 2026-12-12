@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "policy": "Historical manifests are byte-identical provenance; their former absolute paths are not executed. New runner paths resolve from __file__ and explicit CLI arguments. No old history validation is claimed.",
+  "mapping": [
+    {
+      "original": "work/round6/final/adapter",
+      "bundled": "initializers/accepted288/adapter",
+      "use": "Own SFT initializer and frozen own teacher"
+    },
+    {
+      "original": "work/round13/runs/privileged_sft/checkpoint-56",
+      "bundled": "initializers/privileged_sft/checkpoint-56",
+      "use": "Exact GRPO initializer/reference; fresh AdamW state"
+    },
+    {
+      "original": "work/round13/runs/privileged_sft/manifest.json",
+      "bundled": "initializers/privileged_sft/manifest.json",
+      "use": "Original SHA-bound SFT lineage; path newly generated in spec"
+    },
+    {
+      "original": "OLD/work/models/Qwen2.5-0.5B-Instruct",
+      "bundled": null,
+      "replacement": "--model local pinned snapshot (all model/tokenizer files verified)"
+    },
+    {
+      "original": "OLD/work/data/train.csv and validation.csv",
+      "bundled": null,
+      "replacement": "--data-dir original official CSVs (full-file SHA verified)"
+    }
+  ],
+  "inference": "project contains exact original R17 inference sources",
+  "full_ancestral_from_base_replay_included": false,
+  "full_history_archive": "Separate original Round17 archive; intentionally not duplicated in this compact project."
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "phase": "optimizer_grpo",
+  "arm": "adam_small",
+  "optimizer": "adamw",
+  "adam_reference_lr": 1e-06,
+  "prompt": "short_eq",
+  "scope_sha256": "dbbaf674a6f075c4dceb39c84c7ff714e9069ec640c6fd7e5a4cc1d9e005a060",
+  "expected_parameters": 998400,
+  "expected_trainable_tensors": 288,
+  "initializer_sha256": {
+    "adapter_model.safetensors": "a2aebf3615d446ec56f2e68b878ebc11fd374ee6285ae0b62cb684c23cb92afd",
+    "adapter_config.json": "416b67b37aace46cfb2501eece5fbf0cf98fb69d858dba7ccf16bda11b314ea5"
+  },
+  "sft_lineage": {
+    "manifest_path": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round13\\runs\\privileged_sft\\manifest.json",
+    "manifest_sha256": "b1c84c3a9deb5293540263ecf725b0f48f4cda04b8002e60f1e410436b2a5789",
+    "checkpoint_metadata_sha256": "71152c87971716855afc02df7f034d247fd33bfa7c1a185fce43cda372cb7c2e",
+    "selected_step": 56
+  }
+}

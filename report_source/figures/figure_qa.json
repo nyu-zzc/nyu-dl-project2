@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "backend": "python/matplotlib",
+  "source_sha256": "5c085c94ac890a81b4f0653a9578700054d93054b723533da1deb83327b3e9c1",
+  "source_records": 448,
+  "arms": 7,
+  "validation_points": 21,
+  "aggregation": "non-overlapping groups of four raw rollout rewards",
+  "exclusions": 0,
+  "single_seed_per_arm": true,
+  "no_confidence_intervals": true,
+  "outputs": {
+    "reward_curves.pdf": "b1999a5ea2ac0304d4afd94761cf496c106ced69386b08ae7d0e57393a14c66a",
+    "reward_curves.png": "a80d87f98ceb680c09daf41136b0b062b4784cf7dfdf9adfb285f91e7fa8351e",
+    "reward_curves.svg": "9cb2ae034e2639acdbdf4afa07f58d2e12e02531f79e83b87304eca238ef74ad"
+  },
+  "observed_pass": true,
+  "warning": "No TIFF requested: course PDF/notebook uses 600-dpi PNG; PDF/SVG vector versions also provided."
+}

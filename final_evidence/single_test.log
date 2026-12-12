@@ -1,0 +1,16 @@
+{"predicted": 40, "total": 600, "invalid": 0}
+{"predicted": 80, "total": 600, "invalid": 0}
+{"predicted": 120, "total": 600, "invalid": 0}
+{"predicted": 160, "total": 600, "invalid": 0}
+{"predicted": 200, "total": 600, "invalid": 0}
+{"predicted": 240, "total": 600, "invalid": 0}
+{"predicted": 280, "total": 600, "invalid": 0}
+{"predicted": 320, "total": 600, "invalid": 0}
+{"predicted": 360, "total": 600, "invalid": 0}
+{"predicted": 400, "total": 600, "invalid": 0}
+{"predicted": 440, "total": 600, "invalid": 0}
+{"predicted": 480, "total": 600, "invalid": 0}
+{"predicted": 520, "total": 600, "invalid": 0}
+{"predicted": 560, "total": 600, "invalid": 0}
+{"predicted": 600, "total": 600, "invalid": 0}
+{"status": "completed", "output": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round17\\final\\submission.csv", "count": 600}

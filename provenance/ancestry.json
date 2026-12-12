@@ -1,0 +1,31 @@
+{
+  "status": "completed_provenance_record",
+  "initializer": "initializers/accepted288/adapter",
+  "source_run": "Round6 uniform_control checkpoint-16",
+  "source_run_completed_steps": 64,
+  "selected_step": 16,
+  "validation_correct": 288,
+  "trainable_saved_parameters": 998400,
+  "source_initializer_prior_project": "Round2 own retained287; full earlier ancestry is in separate historical archive, not replayed here",
+  "official_train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+  "selected_adapter_sha256": {
+    "adapter_model.safetensors": "2765f6b64a513f66a26e070a0d44af84efd387d7cf06637f27464a6b6ffd7b1f",
+    "adapter_config.json": "24d73f4d441572112012e19447d1799244cdeec1bb27d5a54da0d11976aadf55"
+  },
+  "included_source_and_evidence_sha256": {
+    "provenance/accepted288/acceptance.json": "9fb59ae996786572575321cecefd0bb7b98c1333e910c52891d44bf6bb951dc9",
+    "provenance/accepted288/actual_simple_runs_audit.json": "7dbe5ef74ead5895e0c0e3113f86548b64ca5993b24eb61d0c5734ead8472417",
+    "provenance/accepted288/checkpoint16_metadata.json": "73d5e67fe57736ef7748b034e8a230a19ebac5e496751a61a57417d7cdb3f168",
+    "provenance/accepted288/final_decision.json": "1d6cb4d9a21c0d6ee50d9eff7fe2662ac17ae053a0843e992982ab610b73d090",
+    "provenance/accepted288/train_coverage.py": "82f37137d283c0e15145a7dc033a8692c79a345f7cec0ce877888d826db6fb9f",
+    "provenance/accepted288/uniform_control_manifest.json": "2e8ea66fa417f21ce4cded151eeda855a947ca5caa3f4169cc6db47ff297a772",
+    "provenance/accepted288/uniform_control_outer_plan.json": "8ff11c2718be54adc9ae659ea966ec805094e5698deb363ba78f84d63763a9f9",
+    "provenance/accepted288/uniform_control_plan.json": "ef092784d36b09f24cf78bb1825b46c845bcdbd457f26d3fb09f5fe7fb3566db",
+    "provenance/accepted288/project/base_snapshot_manifest.json": "5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9",
+    "provenance/accepted288/project/common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "provenance/accepted288/project/infer.py": "185cba26d2f4d89056702e0186232ae1ff1923e7b211cb4806a7553ee8e2d9fd",
+    "provenance/accepted288/project/snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "provenance/accepted288/project/official/reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+  },
+  "scope": "Verifies the supplied project checkpoint identity and selected historical lineage; compact package begins training replay at that provided checkpoint. Not a complete base-to-checkpoint reproduction."
+}
