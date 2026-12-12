@@ -1,0 +1,41 @@
+{
+  "examples": 2752,
+  "unique_sources": 1790,
+  "epochs": 4,
+  "effective_batch": 32,
+  "micro_batch": 8,
+  "seed": 42,
+  "lr": 0.0002,
+  "schedule": "cosine",
+  "warmup_steps": 17,
+  "total_updates": 344,
+  "max_per_source": 3,
+  "collection_receipts": [
+    {
+      "manifest_sha256": "bb1d272ac7caaf2fb1ed8555fcb1aaa9fbdc0e7e2f07e44011ea7810d98e5f76",
+      "evidence_sha256": {
+        "raw_generations.jsonl": "a2aba2b848507f8249a83f385171b4bafd5d98d5485334942770370e28b13206",
+        "traces.jsonl": "048a59caa2809e1ff734529128a44430bd57bfce0ab9fbc100b63dc6561be42a",
+        "batch_log.jsonl": "09dcfd5aa4076ed3b3386c928dca7cb80b580d716dec29997af8c434c96d4ada"
+      },
+      "collection_seed": 43,
+      "collection_temperature": 0.8
+    },
+    {
+      "manifest_sha256": "5a13abb7f7a6a322fd0a279513cbd42a0286ba065387f6a8e3258b340f494871",
+      "evidence_sha256": {
+        "raw_generations.jsonl": "b70b9c939ffb979e9e8b077cc2c4015189b060064912d6993e3f75bfbffbc908",
+        "traces.jsonl": "e4505bc7bc8db6199d6c986cf61e624ff0f1409abf6f312cf005aac3969eb5cb",
+        "batch_log.jsonl": "fc477146e4aff61027b294953c92d046803ee00143e7c9b1462c41768601b870"
+      },
+      "collection_seed": 44,
+      "collection_temperature": 1.0
+    }
+  ],
+  "full_completion_tokens_per_epoch": 71145,
+  "fresh_base_each_round": true,
+  "CLEAN_and_canonical": true,
+  "process_equations_verified": false,
+  "supervision": "retokenized boundary-stripped own native text plus EOS, as in reference; no internal editing",
+  "max_prompt_tokens": 387
+}

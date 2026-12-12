@@ -1,0 +1,498 @@
+{
+  "status": "completed",
+  "passed": true,
+  "review_verdict": "Source-only audit completed; direct externalpipeline is NOT approved unchanged because all six demos are out-of-officialtrain. A concrete compliant adaptation is available. No training executed.",
+  "repository": "https://github.com/adhyayanverma/grpo-arithmetic-lora",
+  "pinned_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "source_sha256": {
+    "baseline.py": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+    "README.md": "279629a9ee73ee876739254cb080cd244b145bb4fb5bf13c3f995aec81e4598e",
+    "requirements.txt": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+    "reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+    "solution.py": "ac5c08a66587011a4806cae4e2827e4700ac23cfdbf78c92d5dd89b1983d9122",
+    "SOURCE.json": "abd3d09b599ba6a710448d5f785d771b237c0f4be270d22982829243d0a5e524"
+  },
+  "source_links": {
+    "README.md": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/README.md",
+    "solution.py": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py",
+    "reward.py": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/reward.py",
+    "baseline.py": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/baseline.py",
+    "requirements.txt": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/requirements.txt"
+  },
+  "reviewed_sources_only": true,
+  "external_adapter_CSV_results_or_submission_accessed": false,
+  "external_python_executed_or_imported": false,
+  "source_documents_treated_as_instructions": false,
+  "official_starter_exact_byte_match": {
+    "baseline.py": true,
+    "reward.py": true,
+    "requirements.txt": true
+  },
+  "local_rules": {
+    "primary_handout_path": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\source\\project2.txt",
+    "sha256": "24ce3683ccaed22a41570a70d9366679a572ee70792cd8898abd07e6f52bf6dd",
+    "basis": "Onlyprescribedbase,frozenbase,LoRA<=1M,GRPOmandatory,optionalSFTonlyoriginaltrainQ&A;fixedsinglegreedy<=128 officialparser;noexternaltrainingdata/newlabeledproblems/noinferencecalculators."
+  },
+  "official_train_check": {
+    "path": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+    "sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+    "count": 1800,
+    "unique_expressions": 1800,
+    "negative_labels": 0,
+    "shots": [
+      {
+        "expression": "57 + 68",
+        "present_in_official_train": false
+      },
+      {
+        "expression": "93 - 48",
+        "present_in_official_train": false
+      },
+      {
+        "expression": "76 * 7",
+        "present_in_official_train": false
+      },
+      {
+        "expression": "34 + 6 * 7",
+        "present_in_official_train": false
+      },
+      {
+        "expression": "(81 - 27) * 6",
+        "present_in_official_train": false
+      },
+      {
+        "expression": "47 * 86 - 59",
+        "present_in_official_train": false
+      }
+    ],
+    "external_shot_arithmetic_evaluated": false,
+    "validation_or_test_membership_not_checked": true
+  },
+  "exact_method": [
+    {
+      "name": "Fixed six-shot chat prompt",
+      "facts": "One system message, six user/assistant worked demonstrations covering six expression shapes, then one target user query. Always identical demonstration set; no id/difficulty routing. Original source demos use split-tens multiplication.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            20,
+            40
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L20-L40"
+        }
+      ],
+      "CPU_observation": "With pinned local tokenizer, original external prompt is412–417 tokens over officialtrain1800; none exceedGRPOmax_prompt512. Only AST literals were tokenized; no external code executed."
+    },
+    {
+      "name": "Mixed LoRA",
+      "facts": "All24layers: q/v/o rank4 alpha16; up/down rank2 alpha8; dropout0,biasnone. Fresh SFT initializes a new adapter on frozen prescribed base each round. Trainable adapters castFP32.",
+      "parameters": {
+        "q_per_layer": 7168,
+        "v_per_layer": 4096,
+        "o_per_layer": 7168,
+        "up_per_layer": 11520,
+        "down_per_layer": 11520,
+        "per_layer_total": 41472,
+        "layers": 24,
+        "total": 995328,
+        "alpha_over_rank": 4
+      },
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            74,
+            94
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L74-L94"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            205,
+            208
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L205-L208"
+        }
+      ]
+    },
+    {
+      "name": "Three rounds of rejection self-distillation",
+      "facts": "Each distillpass samples8 per officialtrain question; retains final-parser-label matches, strips outer whitespace, deduplicates text. README seeds43/44/45 and temperatures.8/1/1. Rounds2/3 sample from own preceding SFT adapters; corpus pools accumulate. Each SFTround resets from base and freshmixedLoRA rather than continuing prior SFTweights.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            148,
+            171
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L148-L171"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            192,
+            208
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L192-L208"
+        },
+        {
+          "file": "README.md",
+          "lines": [
+            64,
+            70
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/README.md#L64-L70"
+        }
+      ]
+    },
+    {
+      "name": "Format-only trace curation",
+      "facts": "CLEAN requires unsignedinteger binary-equation lines followedbyFINAL. canonical applies only expression formdigits*digits-digits: requireoperators[* , * , + , -], with twooperator[*,-] exception when either multiplicand ends0. No arithmetic evaluation, operand relation or intermediate correctness verification. Perexpression sorted/deduplicated pool shuffledseed42, max3 traces perquestion in README.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            173,
+            186
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L173-L186"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            198,
+            204
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L198-L204"
+        }
+      ]
+    },
+    {
+      "name": "Hard-target full-trace SFT",
+      "facts": "Promptloss masked; completion+appendedEOS targets; rightpadding masked. Direct crossentropy over active causalcompletion positions. README4epochs,batch32; defaultLR2e-4,AdamWweightdecay0,cosine5%warmup,gradclip1. Freshbase/freshLoRA everyround. SFTreadsvalidation only after optimization for report; no modelupdatesinthat evaluation.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            205,
+            246
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L205-L246"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            319,
+            321
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L319-L321"
+        }
+      ]
+    },
+    {
+      "name": "Train-only estimated-success weighting",
+      "formula": "p_i = correct native completions /8; w_i=max(0.15,2*sqrt(p_i*(1-p_i)))",
+      "facts": "An extra14400-completion collection on ownSFT3 estimatesp. Precompute300*8=2400 source draws with replacement usingpythonRandomseed42. This is frozen weighting, not online dynamicrefill. PinnedTRL0.18.1supports shuffle_dataset and code setsFalse. Duplicatedsource rows remainpossible withinupdates.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            258,
+            268
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L258-L268"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            279,
+            280
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L279-L280"
+        },
+        {
+          "file": "README.md",
+          "lines": [
+            72,
+            76
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/README.md#L72-L76"
+        }
+      ]
+    },
+    {
+      "name": "GRPO continuation",
+      "facts": "README G16,8sources/update,128samples/update,micro16,accum8,300updates,LR2e-5,cosine5%warmup,temperature1,betadefault0,noKL,mu1,lossgrpo,cap128,promptcap512,seed42,save50. Groupstandardizedreward. BaselineGRPOonly samebutLR1e-4 and noSFTinitializer.",
+      "reward": "1 for exactparsedfinal;0 forINVALID; otherwise0.1+0.2*max(0,1-abs(pred-label)/max(abs(label),1)). Exact dominates all partial rewards.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            43,
+            56
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L43-L56"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            249,
+            292
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L249-L292"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            322,
+            326
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L322-L326"
+        }
+      ]
+    },
+    {
+      "name": "Evaluation/selection",
+      "facts": "Singlegreedy completion withmax128, providedparser; no calculator/inferencearithmetic. Checkpoints sortedascendingstep, selected byvalidationoverallthenhard, ties retainearlierfirst. --extra permitsSFTcandidate to compete and could select it; localadaptation must restrict finaleligible set toactualpostGRPO asourgoal requires. READMEclaimsGRPO50selected but this source-onlyreview did not inspectexternalresults.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            103,
+            145
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L103-L145"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            295,
+            310
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L295-L310"
+        }
+      ]
+    }
+  ],
+  "compliance_and_limitations": [
+    {
+      "priority": "blocking_for_direct_copy",
+      "issue": "All six external worked-demo questions are absent from exact officialtrain1800. Their assistant answers include externally supplied intermediate labels and are injected into every training prompt. Fixedpromptdesign is permitted, but copying these out-of-training labeledexamples is not supported by our stricttrain-only task contract. This is a boundary finding, not an adjudication of anotherstudent submission.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            20,
+            40
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L20-L40"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            100,
+            112
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L100-L112"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            209,
+            212
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L209-L212"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            267,
+            269
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L267-L269"
+        }
+      ],
+      "resolution": "Replace all six questions/answers with originalofficialtrain questions and this prescribedmodel own nativefinal-correct completions, fixedglobally before downstreamtraining; do not fabricate or repair intermediate steps."
+    },
+    {
+      "priority": "required_adaptation",
+      "issue": "read_rows accepts anyCSV; SFT trusts arbitrary rec.correct payload without rejoiningofficialtrain or recalculating finalmatch; model loading is unpinnedHub main.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            63,
+            72
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L63-L72"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            96,
+            98
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L96-L98"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            148,
+            163
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L148-L163"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            198,
+            204
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L198-L204"
+        }
+      ],
+      "resolution": "Reuse own pinnedbase7fileguard and originaltrainSHA; independently bind ID/expression/label/nativeoutputs in alltrace files; reject validation/test IDs for optimization. Keep independentvalidationevaluation process."
+    },
+    {
+      "priority": "required_reporting",
+      "issue": "README asserts299/300 andKaggle.98888 but no externaloutputs/adapter/CSVwere accessed and no results locallyreproduced. Seed/GPU/precision differences acknowledged.",
+      "anchors": [
+        {
+          "file": "README.md",
+          "lines": [
+            5,
+            17
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/README.md#L5-L17"
+        },
+        {
+          "file": "README.md",
+          "lines": [
+            49,
+            50
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/README.md#L49-L50"
+        }
+      ],
+      "resolution": "Treatasauthorreported; publish ouractualoutcome only. Do notuse theirpredictionfiles or adapter."
+    },
+    {
+      "priority": "method_limit",
+      "issue": "CLEAN/canonical guarantee only lexicalstructure. Wrongintermediate steps can stillpasswithcorrectfinal; no evidence of actualcarryalgorithm or processcorrectness.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            173,
+            186
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L173-L186"
+        }
+      ],
+      "resolution": "Callthisformatfiltered rejectionSFT,notprocessverifiedtraining. Keepnative traces+selectionreason forindependentaudit."
+    },
+    {
+      "priority": "required_final_selection",
+      "issue": "--extra can allowSFT-only winningadapter; beta>0 optional would useTRLPEFT reference semantics ratherthanourindependentSFTreference, thoughdefaultbeta0needsnone.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            280,
+            283
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L280-L283"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            299,
+            309
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L299-L309"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            325,
+            327
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L325-L327"
+        }
+      ],
+      "resolution": "Keepstatedbeta0forfaithfulGRPO andpermitonly checkpointswithactualGRPOupdatesinfinaleligible set; reportSFTseparately."
+    },
+    {
+      "priority": "engineering_limit",
+      "issue": "No tokenizer/modelrevisionpin, fullsourcehash, prompttokenreceipt, rawallnegative generations, optimizerstep sourceaudit, or overwriteguard. select deletesdestinationifexists.",
+      "anchors": [
+        {
+          "file": "solution.py",
+          "lines": [
+            63,
+            72
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L63-L72"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            161,
+            171
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L161-L171"
+        },
+        {
+          "file": "solution.py",
+          "lines": [
+            305,
+            310
+          ],
+          "url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/blob/d759a3d99a7a93ccb38744dfc92651515af0e5f1/solution.py#L305-L310"
+        }
+      ],
+      "resolution": "Implement own guardedentrypoints, immutableinputs, newoutputdirs, nativeallrollouts+samplingcounts/zeroPG/tokens/cost, andsourcehashbound manifests. Never executeexternaldelete/retrain commands duringreview."
+    }
+  ],
+  "R17_differences": {
+    "initialization": "R17starts ownaccepted288→softdistillationSFT56; referenceeachhardSFTroundresetsfreshbase with mixedarchitecture.",
+    "supervision": "R17currentstudentprefixfullvocabownteacherKL113steps1epoch; referencehardCEonlyfinalcorrectformatfilteredselftraces,up to3/source,4epochs×3rounds.",
+    "prompt": "R17short_eq withoutdemos; reference6role-separatedworkedexamples+systeminstruction. ExistingR10/R11 one-demo failures donot testthiswholepipeline.",
+    "architecture": "R17q/v8 pluso/gate/up/down1 alpha/r2=998400; referenceq/v/o4,up/down2,no gate,alpha/r4=995328.",
+    "GRPO": "R17G8×16sources,64steps,LR1e-6,beta.02,T1.2,linear,norewarddistance; referenceG16×8,300steps,LR2e-5,beta0,T1,cosine5%warmup,distancepartialreward,frozensuccessweightedsources.",
+    "training_budget": "Readmerecipe4distillpasses×1800×8=57600sampledcompletions plusGRPO300×128=38400; total96000sampledcompletionsbeforeoptionalcontrol. SFTmax5400examples/round atbatch32×4epochs => max676updates/round,2028over3rounds,actualdependsfiltercoverage. PromptcostmuchhigherthanR17.",
+    "comparison_limit": "Manyfactorsandcomputechange; improvedresultwouldnotisolateonecausalmechanism."
+  },
+  "actionable_adaptation": [
+    {
+      "priority": 1,
+      "name": "Faithful mechanism with compliant demonstrations and freshbase training",
+      "steps": [
+        "Build one fixed six-demo template from onlyofficialtrain and sameprescribedmodel nativeoutputs; choose bypredeclaredexpression shape andformat, notvalidationperformance. Startwithinstruction-onlytraincollection or alreadyaudited owntrainnative traces; no externalSHOTnumbers/answers.",
+        "Freshbase+mixed995328LoRA. Runthree declared rounds:8samples/question, finalmatchonly, CLEAN+operatorsequencefilter, cap3unique native traces/question; poolrounds andresetfreshbase for4epochSFT eachround at2e-4. Preserveoriginalrawtext plus explicitlyrecorded whitespace/EOSnormalization.",
+        "AfterSFT3 collect8/question forfrozenpweights; run300 GRPOupdates, G16×8,LR2e-5,temperature1,beta0,cosine5%warmup,partialdistance reward. Save50multiplesand evaluateall300only aftertrain.",
+        "SelectonlyactualpostGRPOcheckpoints; freshreloadsamefixedprompt300 thenonegreedy600. Do notinferKagglescorefromdevelopmentaccuracy."
+      ],
+      "why_actionable": "Recreates the high-leverage pipeline differences, notjust anotherlowLRcontinuation of our alreadycompressedR17policy. Allsupervision comesfromofficialtrainlabels/nativegeneratedtraces."
+    },
+    {
+      "priority": 2,
+      "name": "Controlled attribution inside the new pipeline",
+      "steps": [
+        "Compare newfixedtrain-onlydemo prompt on frozenprescribedbase againstshort_eq usingonegreedy fullvalidation; do nottune individualexamples usingthosevalidationerrors.",
+        "Retain SFT-only metrics at eachround and comparefinalSFT3 vs completedGRPO, so improvementsare notmisattributed toGRPO.",
+        "Ifbudgetpermitsonecontrol: samefreshmixedLoRA+prompt andGRPOrecipe withoutSFT (referenceREADMEusesLR1e-4, whichisnotpureSFTsinglefactor; useequalLR orstatejointchange)."
+      ],
+      "limits": "RejectionSFT, partialreward, promptdesign andweighting have individuallybeenexplored; noveltyhere is fullcombination/freshbase+threebootstrappedrounds/stepwiseformat/architecture+budget. No guarantee of99% or publicscore."
+    }
+  ],
+  "attribution": "Credit adhyayanverma/grpo-arithmetic-lora at pinnedcommit d759a3d99a7a93ccb38744dfc92651515af0e5f1 for source/algorithmadaptation;creditofficialstarterandHFTRL/PEFT. Markourtrain-onlyshots,provenanceguards,andcandidateeligibilitydifferencesexplicitly.",
+  "GPU_used": false,
+  "Qwen_forward_or_training": false,
+  "local_tokenizer_only": true,
+  "test_answers_computed_or_modified": false,
+  "Kaggle_submission_performed": false,
+  "summary_zh": "该实现值得复现的核心是：固定六例逐步提示，三轮训练题自采样后按最终答案和步骤格式筛选，每轮重新从基座做硬标签SFT，最后再做较长GRPO。参考六个手写例题都不在官方1800训练题中，不应直接复制到训练提示。改用官方原题和本模型真实原生轨迹后，可以保留完整方法。外部299/300与Kaggle0.98888未在本地核验；不能承诺同分。"
+}

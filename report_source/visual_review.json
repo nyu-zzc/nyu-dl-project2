@@ -1,70 +1,70 @@
 {
   "status": "completed",
   "passed": true,
-  "pdf_sha256": "d610337b3b30c08663b29f2f2752f518db1a5ffc60c80638c5df2f0ce95c97d7",
-  "page_count": 6,
-  "page_limit": 8,
-  "pages": [
+  "pdf_sha256": "b52a39d5e63b35f68566e959e519afd3bbc57e45f475cd58ef059529cc718835",
+  "pages": 7,
+  "page_reviews": [
     {
       "page": 1,
-      "image_sha256": "fe8a596393f6d5a8fd20b7a89f4d5f1545ed8200eb7d51176f4a3bd5a1c3278c",
+      "image_sha256": "4beede170e4832e5bb0f44cfe72fa0b2aaf5c214d027f07cdaa478f654c8c710",
       "observed_pass": true,
-      "review_basis": "Re-rendered changed page and directly inspected after verified URL and baseline-caption correction.",
-      "same_render_as_previous_review": false,
-      "text_bounds_pass": true
+      "observations": "Readable title/author/public GitHub; 299/300 development result and Kaggle pending are distinct; baseline table aligned with protocol caveat."
     },
     {
       "page": 2,
-      "image_sha256": "0725a7dbc32ad149cca8137502408f4e6b9a021d9c79865fc7d2adc5b500a087",
+      "image_sha256": "023db936df404202b345890eb3a8a48cef594613d06d2128d5d9d5b1d0a75e25",
       "observed_pass": true,
-      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
-      "same_render_as_previous_review": true,
-      "text_bounds_pass": true
+      "observations": "LoRA counts and six-source table readable; original versus projected native example fits without clipping."
     },
     {
       "page": 3,
-      "image_sha256": "5f4522211eabb6688ab92a53ba3341b2b85dc2ae945a9ebf93796cfcc317cc08",
+      "image_sha256": "70434692a0c4d6f1833ef71ed3816309a79efb5cdb694da9372e84ee307b04d5",
       "observed_pass": true,
-      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
-      "same_render_as_previous_review": true,
-      "text_bounds_pass": true
+      "observations": "Training recipe, shaped reward and GRPO configuration table legible; inherited 1.1 versus TRL 1.0/EOS distinction explicit."
     },
     {
       "page": 4,
-      "image_sha256": "9010c3c5110ed699e65c5ff1e8ecf425eb558fcc97c70c1ff30406030c77a28f",
+      "image_sha256": "e83b829e867f55b68dd51b1d13795c07db81629cbf68989ee9a2339401f5b951",
       "observed_pass": true,
-      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
-      "same_render_as_previous_review": true,
-      "text_bounds_pass": true
+      "observations": "All three SFT and six GRPO results visible; selected50 and compute/data-confounded comparison clearly labeled."
     },
     {
       "page": 5,
-      "image_sha256": "36d09b1d902edbde304665a8265b3583e03997e81f7dc270b81138d33f261928",
+      "image_sha256": "733c93cd7d2bc0e728b5b14f69886984661134272691c44ad34ad46e0096e91a",
       "observed_pass": true,
-      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
-      "same_render_as_previous_review": true,
-      "text_bounds_pass": true
+      "observations": "All three plot panels/axes/legends visible; cost table and separate collection/validation timing fit; no clipping or overlap."
     },
     {
       "page": 6,
-      "image_sha256": "6bfd0d05a284c0e050330ae556b33bc21b929b4bd9ddd7b6e4f3d5bc8782ccb5",
+      "image_sha256": "5a2dc83c58ed571ec2905d4580664accc261d231a08536bab087dd140200096d",
       "observed_pass": true,
-      "review_basis": "Re-rendered pixel-identical SHA to previously directly inspected page.",
-      "same_render_as_previous_review": true,
-      "text_bounds_pass": true
+      "observations": "Two actual successes and sole final failure shown in readable native blocks; no invented extra failure."
+    },
+    {
+      "page": 7,
+      "image_sha256": "327aaec98708fd3806e46df2427003aa2c2374b3942cc3ac0bd4e85ae9bd0e02",
+      "observed_pass": true,
+      "observations": "Final wording re-render inspected; generic predict.py command distinct from historical inference; wrapped-command notice, attribution and references readable."
     }
   ],
-  "public_repository_url": "https://github.com/nyu-zzc/nyu-dl-project2",
-  "public_repository_verified_by_root_connector": true,
-  "public_repository_id": 1493668784,
-  "homepage_link_annotation_verified": true,
-  "pending_placeholder_in_pdf": false,
-  "metadata_complete": true,
-  "all_changed_pages_visually_rechecked": true,
+  "figure_sha256": "e445d5be78f80c9dc835f35e3870b4a16da3a4bb050b855553d08d38a97eee2e",
   "figure_observed_pass": true,
-  "no_clipping_or_overflow_observed": true,
-  "no_gpu_or_inference": true,
-  "report_evidence_sha256": "5c085c94ac890a81b4f0653a9578700054d93054b723533da1deb83327b3e9c1",
-  "metadata_sha256": "7a212116687abf3b4619618791e79e074af1b9546f6fa14a29d7389ef869a50a",
-  "builder_sha256": "4d82b2ae003a6e187926cc3ffe3e0881a2f18a9afd9a1d15e6cf9fa34927e38c"
+  "figure_observations": "Actual 300 rewards plus 5-update averages, all six checkpoint scores, and five stage markers visible with labels; no omitted points or cropped panels.",
+  "notebook_sha256": "529ea03ee9ff7cdd4b1e73ffeb372ddb0cf0e2ec4a05e48eda463da387aed432",
+  "notebook_code_cells_executed": 5,
+  "notebook_cell_errors": 0,
+  "notebook_embedded_figure_byte_identical": true,
+  "rendering": "PyMuPDF, all seven final pages rendered at 1.6 scale; directly viewed each PNG. Pages1-6 remained byte-identical after final page7 wording update; page7 re-viewed.",
+  "final_metrics": {
+    "correct": 299,
+    "count": 300,
+    "easy": 100,
+    "medium": 100,
+    "hard": 99,
+    "invalid": 0,
+    "selected_grpo_step": 50,
+    "saved_lora_parameters": 995328
+  },
+  "gpu_used_by_report_work": false,
+  "test_predictions_generated_by_report_work": false
 }

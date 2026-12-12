@@ -1,0 +1,373 @@
+{
+  "status": "planned",
+  "source_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "prompt_sha256": "bf44a5b3794cf903328813cd4cde10dcd2f515f3dcf0f0d634ea4e36a63eedf7",
+  "train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+  "validation_sha256": "0c2139d34d23c79f4ba95cef71052e0a715ee4f5d57afa69df458c29d7916731",
+  "source_sha256": {
+    "collect_distill.py": "af5785ec68173c3ca8e474a84aa27153c634ea59db275f277bfc5e06794d3820",
+    "common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "demo_format.py": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "infer_fixed.py": "e56bb4961310a3e3d6bd19d9fbc27c53cb98c6281e38305894e7e07a2facac75",
+    "pipeline_common.py": "764401f36c161e0f72aee9aae6417a812a560ff573c0058198cc9cb10692ab3d",
+    "snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "trace_pool.py": "068dd58da040e0b1b9d62c15aacd245c265f7736fbff4ffd140c2ee962e81dbf",
+    "train_grpo.py": "8c6736364359fc993f3b10fcad58e5c0d12bf1d1d478dee07ee51585eafd880e",
+    "train_sft.py": "ac75fdec1077f58ca6b1353b64de8ead5ada7c2f248c01e9c10c9560f95cab28"
+  },
+  "commands": [
+    {
+      "name": "base_validation",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\base_validation"
+      ]
+    },
+    {
+      "name": "distill_r1",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\collect_distill.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r1",
+        "--seed",
+        "43",
+        "--temperature",
+        "0.8"
+      ]
+    },
+    {
+      "name": "sft_r1",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\train_sft.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--collections",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r1",
+        "--micro-batch",
+        "8",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r1"
+      ]
+    },
+    {
+      "name": "sft_r1_validation",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r1\\adapter",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r1\\validation"
+      ]
+    },
+    {
+      "name": "distill_r2",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\collect_distill.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r2",
+        "--seed",
+        "44",
+        "--temperature",
+        "1.0",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r1\\adapter"
+      ]
+    },
+    {
+      "name": "sft_r2",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\train_sft.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--collections",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r1",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r2",
+        "--micro-batch",
+        "8",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r2"
+      ]
+    },
+    {
+      "name": "sft_r2_validation",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r2\\adapter",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r2\\validation"
+      ]
+    },
+    {
+      "name": "distill_r3",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\collect_distill.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r3",
+        "--seed",
+        "45",
+        "--temperature",
+        "1.0",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r2\\adapter"
+      ]
+    },
+    {
+      "name": "sft_r3",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\train_sft.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--collections",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r1",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r2",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_r3",
+        "--micro-batch",
+        "8",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r3"
+      ]
+    },
+    {
+      "name": "sft_r3_validation",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r3\\adapter",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r3\\validation"
+      ]
+    },
+    {
+      "name": "distill_weights",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\collect_distill.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r3\\adapter",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_weights",
+        "--seed",
+        "52",
+        "--temperature",
+        "1.0"
+      ]
+    },
+    {
+      "name": "grpo",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\train_grpo.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--train",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\train.csv",
+        "--init-adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\sft_r3\\adapter",
+        "--weights",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\distill_weights",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo"
+      ]
+    },
+    {
+      "name": "grpo_validation_50",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-50",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-50"
+      ]
+    },
+    {
+      "name": "grpo_validation_100",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-100",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-100"
+      ]
+    },
+    {
+      "name": "grpo_validation_150",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-150",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-150"
+      ]
+    },
+    {
+      "name": "grpo_validation_200",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-200",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-200"
+      ]
+    },
+    {
+      "name": "grpo_validation_250",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-250",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-250"
+      ]
+    },
+    {
+      "name": "grpo_validation_300",
+      "command": [
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\project\\infer_fixed.py",
+        "--model",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\models\\Qwen2.5-0.5B-Instruct",
+        "--prompt",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\prompt.json",
+        "--data",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-06\\wa\\work\\data\\validation.csv",
+        "--adapter",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\checkpoint-300",
+        "--output",
+        "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round18\\runs\\grpo\\validation-300"
+      ]
+    }
+  ],
+  "all_sft_initializations": "fresh frozen prescribed base; never previous SFT weights",
+  "teacher_chain": "base -> own SFT1 -> own SFT2 -> own SFT3; seed52 weights from own SFT3",
+  "validation_controls_training": false,
+  "eligible_final_candidates": "GRPO50/100/150/200/250/300 only; SFT-only reported separately",
+  "test_generation_planned": false,
+  "gpu_used_by_dry_run": false
+}

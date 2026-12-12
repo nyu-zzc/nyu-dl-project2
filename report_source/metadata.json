@@ -1,9 +1,13 @@
 {
   "author": "Zicheng Zhou",
-  "title": "Retaining Arithmetic Accuracy through LoRA and GRPO",
-  "course": "NYU Tandon Deep Learning F26 - Project 2",
+  "title": "Train-only self-distillation and GRPO for arithmetic",
   "public_repository_url": "https://github.com/nyu-zzc/nyu-dl-project2",
-  "public_repository_verified": true,
-  "public_repository_verification": "Created and connector-verified by the root agent; repository ID 1493668784, public visibility, owner nyu-zzc.",
-  "status": "ready_for_submission"
+  "method_reference_url": "https://github.com/adhyayanverma/grpo-arithmetic-lora/tree/d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "method_reference_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "kaggle": {"status": "pending", "score": null, "source": null},
+  "prior_kaggle_context": "The user reported approximately 93% for the earlier file named submission_97. That filename reflected its development-validation result, not a guaranteed Kaggle score. No Round18 online score has been reported.",
+  "reference_verification": [
+    {"title": "LoRA: Low-Rank Adaptation of Large Language Models", "authors": "Edward J. Hu et al.", "year": 2021, "url": "https://arxiv.org/abs/2106.09685", "verified_primary_page": true},
+    {"title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", "authors": "Zhihong Shao et al.", "year": 2024, "url": "https://arxiv.org/abs/2402.03300", "verified_primary_page": true}
+  ]
 }

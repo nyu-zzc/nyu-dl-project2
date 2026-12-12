@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "passed": true,
+  "driver_sha256": "78739612dc71c1e1cf02b4d5d151044660fb9b539d096dcddbad9d56b33463d1",
+  "helper_sha256": {
+    "pipeline_common.py": "764401f36c161e0f72aee9aae6417a812a560ff573c0058198cc9cb10692ab3d",
+    "demo_format.py": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "base_snapshot_manifest.json": "5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9",
+    "official/reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+    "infer_fixed.py": "e56bb4961310a3e3d6bd19d9fbc27c53cb98c6281e38305894e7e07a2facac75"
+  },
+  "scope": "Independent CPU source review and three generic-CSV regression tests; no model forward/GPU/new predictions",
+  "independent_self_tests_passed": 3,
+  "source_comparison": {
+    "frozen_original_infer_sha256": "e56bb4961310a3e3d6bd19d9fbc27c53cb98c6281e38305894e7e07a2facac75",
+    "all_seven_helper_files_byte_identical": true,
+    "generate_keyword_AST_identical_except_explicit_inherited_values": [
+      "repetition_penalty=1.1",
+      "eos_token_id=[151645,151643]"
+    ],
+    "effective_generation_equivalence_basis": "Pinned base generation_config and prior independent config-only review establish these exact inherited values; actual GPU token equivalence remains for root to execute."
+  },
+  "reviewed_checks": [
+    "Generic UTF8/BOM CSV reader accepts arbitrary unique nonempty IDs/expressions; preserves literal strings and input order",
+    "Input answer/difficulty only affects evaluation metadata after generation; neither enters model prompt",
+    "Frozen training dataset loader remains official-SHA restricted and no project training/inference/helper source is modified",
+    "Exact helper/source SHA checked before imports, fixed base snapshot guard preserved, original checkpoint metadata+weights/config+pinned prompt bound",
+    "One greedy128,onebeam,onereturn,batch8,seed42,BF16base,SDPA,dualEOS,rep1.1 match original effective protocol",
+    "Original model load,tokenizer rendering/native prefix check/firstEOStrim/official parser/CSV path preserved",
+    "No calculator,evaluator,answer repair,lookup,multiple-sample selection,training or optimizer is present",
+    "Default relative model/project and model/prompt_local paths support relocation; adapter explicitly selected by CLI and checkpoint proof"
+  ],
+  "portability_limits": [
+    "Requires a BF16-capable CUDA device to preserve recorded BF16 execution; it does not silently substitute FP16 orCPU.",
+    "Requires the pinned base snapshot and bundled prompt source evidence; questions must fit512 prompt tokens as before.",
+    "Optional answer column, if present, must contain integer labels for every row; an unlabeled CSV should omit it."
+  ],
+  "actual_inference_equivalence_status": "pending root full300 original-vs-generic native token/text comparison; sourcePASS alone is not an actual fresh-validation PASS",
+  "no_frozen_source_changes": true
+}

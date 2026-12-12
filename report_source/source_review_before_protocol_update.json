@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "passed": true,
+  "review_scope": "Independent bounded read-only source review and five CPU report-contract tests. This is not final PDF/notebook execution or visual acceptance.",
+  "source_sha256": {
+    "collect_evidence.py": "88ee14d37cacfadc843a83433ebec96a8a112ea2dab7f2f77e6e6b72c6dc9e1e",
+    "build_report.py": "b331743eba80d5343c6db63ee597138a5cd53ead1402c84a1e9cb9f7ea859325",
+    "build_notebook.py": "ba741a9dbcd44340234dbda881fece474d91dbadf3912123257ac3319a2386de",
+    "build_all.py": "e483fd2d84e6d44bd41c8af16ba718a34ed8c16c2490a1e556a7c041aed24b24",
+    "plot_report.py": "92659930c08d5caf7340080ca098bcb494a007216f3e8ca24e47fa26b72ec36a"
+  },
+  "tests_sha256": "bd65d35ccfd30bcfd7197db9b602e6c89d90c66161656fd750c85d4ecb4de8cd",
+  "metadata_sha256": "4d55f9a77d5186d22681c3e15a32a82719f4c3ebb18ea3f23d2e6686f471bce6",
+  "candidate_gate_sha256": "9654bebc2b0e025bea95788f44409ed5973b9109b92a6c56d13d513564145da4",
+  "candidate_gate_review_sha256": "62bdacd187c1118aabe1a1add6ef13d7fd7cbd703214bcd785dc0d2d2a0e382d",
+  "author_notebook_kernel_preflight_sha256": "03674e5150abd54567bbf3a2180097dc7c75909a35950f7f6903dd72892500c3",
+  "independent_cpu_tests": {
+    "command": "python -B -m unittest discover -s work/round18/tests -p test_report.py -v",
+    "passed": 5,
+    "exit_code": 0,
+    "actual_native_validation_recount": {
+      "SFT1": 296,
+      "SFT2": 298,
+      "rows_each": 300
+    }
+  },
+  "confirmed": [
+    "Final extraction first requires all18 completed stage receipts, completed GRPO300, all six full300 scheduled evaluations, recorded selection, and pinned reviewed candidate gate. SFT-only scores cannot stand in for a final eligible checkpoint.",
+    "Official validation SHA/source/order/labels and original official FINAL parser are independently checked on all saved300 outputs, with aggregate/difficulty/invalid counts compared. No expression evaluator or new training labels are introduced.",
+    "Report correctly distinguishes starter64-token baselines, same-prompt base, SFT-only stages, and selected GRPO checkpoint from the completed300-update run. Online Kaggle score stays explicitly pending unless separately user reported.",
+    "LoRA module/rank/alpha description and parameter table match q/v/o rank4 alpha16 and up/down rank2 alpha8:995328 parameters,240 tensors. Frozen base and saved tensor counts are verified.",
+    "SFT full effective-batch token mean and reference CLEAN/canonical pipeline are described accurately. GRPO reward and variance-based sampling weight formulas match the frozen implementation; beta0 and one-update rollout reuse are explicit.",
+    "Native examples are selected deterministically from stored records, not generated or repaired by the report. If final validation is perfect, any displayed failure is explicitly historical rather than invented.",
+    "All300 raw reward points and all six validation points are retained; five-update averaging is disclosed. Reward is not called accuracy, and no single-seed confidence interval or unqualified causal attribution is claimed.",
+    "Stage comparisons explicitly disclose changing teacher, accepted corpus, optimizer updates and compute. Timings exclude earlier ancestry, unsuccessful setup and historical search, and do not assign full-run timing to a selected earlier checkpoint.",
+    "Notebook source calls real nbclient execution on CPU evidence cells; it does not replay GPU training or inference. Temporary workspace Jupyter/IPython directories and local kernel spec avoid the denied global runtime path, and environment values are restored. Author real one-cell kernel smoke is separately hash-bound.",
+    "Build orchestrator writes final evidence before plot/PDF/notebook, renders exactly seven pages and marks built_awaiting_visual_review with passed=null. Every actual page and plot still require visual inspection before final delivery.",
+    "Verified existing public repository link, pinned external source attribution and Codex assistance disclosure are included; external model weights/predictions and external experimental scores are not represented as this project results."
+  ],
+  "limitations": [
+    "Final pipeline was still incomplete at this source review; no final PDF, final notebook, plots or package were built by the reviewer.",
+    "This review independently ran the five CPU tests. The author-only real ephemeral notebook kernel smoke was read and hash-bound, not repeated.",
+    "Native token decoding and training-optimizer audits belong to their existing evidence contracts; this report extractor reparses saved text and verifies source hashes rather than claiming an independent model execution.",
+    "All2700 input token equivalence has an existing author CPU preflight bound by package_source_review.json. The final actual archive/translation receipt must still pass its separate package acceptance.",
+    "Actual rendered-page legibility, overflow, copied-output spacing and final figure layout cannot be signed until the real complete report is built."
+  ],
+  "GPU_used": false,
+  "model_forward": false,
+  "new_inference": false,
+  "final_pdf_built": false,
+  "final_notebook_executed": false,
+  "source_files_modified": false
+}

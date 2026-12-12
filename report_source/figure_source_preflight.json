@@ -1,5 +1,5 @@
 {
-  "source": "work\\upload97\\report\\plot_report.py",
+  "source": "work\\round18\\report\\plot_report.py",
   "backend": "python",
   "summary": {
     "ready": true,
@@ -22,13 +22,14 @@
       "level": "PASS",
       "message": "A publication-safe sans-serif family is configured",
       "evidence": [
-        "Arial"
+        "Arial",
+        "sans-serif"
       ]
     },
     {
       "check_id": "FONT-SIZE",
       "level": "PASS",
-      "message": "All detected text sizes are at least 5 pt (minimum 6.8 pt)",
+      "message": "All detected text sizes are at least 5 pt (minimum 7 pt)",
       "evidence": []
     },
     {
@@ -99,6 +100,5 @@
       "message": "No obvious cross-backend plotting reference found for python",
       "evidence": []
     }
-  ],
-  "accepted_warning": "PNG is the requested course PDF/notebook format; editable PDF and SVG are also supplied. TIFF is not required for this deliverable."
+  ]
 }

@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "passed": true,
+  "review_scope": "Independent read-only SFT source fidelity and CPU loss/gradient checks; not a completed native corpus or GPU training audit. GRPO source is reviewed separately.",
+  "source_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "source_sha256": {
+    "train_sft.py": "06f3032c3330be1600a37e213cb8b98180e3b3107bbe5d7ff0de0f8ff9660555",
+    "trace_pool.py": "068dd58da040e0b1b9d62c15aacd245c265f7736fbff4ffd140c2ee962e81dbf",
+    "pipeline_common.py": "20e6497bc2503832ca28a0579b8c99d7d7bc4569e6d8672d69eb99437e82df2e"
+  },
+  "test_sha256": "9e8434572005f2d97ef47742e462b8ab8f14855f771236aa54ba16cbff337e6a",
+  "reference_source_sha256": "ac5c08a66587011a4806cae4e2827e4700ac23cfdbf78c92d5dd89b1983d9122",
+  "independent_math_report_sha256": "24b7442d2e107f8a1d6c0cea2eb1a212d4069d5d25a11b3d153e1e0cd2444ecd",
+  "independent_targeted_tests": {
+    "command": "python -m unittest test_training.TrainingTests.test_reference_filters_and_cumulative_dedup test_training.TrainingTests.test_causal_mask_and_token_weighted_accumulation -v",
+    "working_directory": "work/round18/tests",
+    "tests_passed": 2,
+    "exit_code": 0
+  },
+  "confirmed": [
+    "CLEAN regex is identical to pinned reference; canonical uses only operator-pattern text, not arithmetic evaluation.",
+    "Cumulative correct native trace sets are verified against official train labels and original token/text evidence before pooling; stripped boundary text is the same reference normalization.",
+    "Pool deduplicates by expression/text, sorts expressions and traces, shuffles with Random(42), selects at most three per source, then continues the same RNG for four epoch shuffles. Official train has1800 unique expressions.",
+    "Fresh pretrained base is loaded per SFT round; LoRA configuration matches mixed reference: q/v/o rank4 alpha16 and up/down rank2 alpha8, all24layers,995328 trainable/saved parameters,240 tensors. No inherited adapter is accepted by the fresh_mixed path.",
+    "Labels mask every prompt and padding position; shifted causal loss supervises the first completion token and appended tokenizer EOS. No prompt loss. Native text is not internally repaired or relabeled.",
+    "Each effective32-example batch uses summed completion CE divided by the full batch completion-token denominator across micro4/8 pieces, with one gradient clip and optimizer update. The final partial batch uses its actual token denominator.",
+    "AdamW LR2e-4 weight_decay0, clipping1, four epochs, and cosine scheduler with int(0.05*total_updates) warmup match the explicitly requested reference recipe.",
+    "Base is frozen, all LoRA tensors FP32/trainable, base gradient and final byte hash guards present; model checkpoints, optimizer/scheduler states and source/data hashes are saved."
+  ],
+  "cpu_math": {
+    "global_examples": 32,
+    "micro_examples": 4,
+    "completion_tokens_including_EOS": 218,
+    "max_gradient_absolute_difference": 2.9802322387695312e-08,
+    "loss_difference": 5.066394805908203e-07,
+    "random_tiny_Qwen_only": true,
+    "reference_full_batch_vs_production_accumulation": true
+  },
+  "limitations": [
+    "The first full14400-native collection was not complete at source-review time; real corpus provenance, teacher chain and selected pool must still pass their actual input gate before SFT.",
+    "Exact round2/3 teacher continuity must be bound by the outer execution plan and actual audit; verified_collection alone does not prove which prior completed teacher was selected. The author is adding that outer binding without changing these frozen helpers.",
+    "Our fixed six demos are own native official-train examples rather than the external reference hand-written examples; this is an intentional compliant adaptation, not byte-identical reproduction of the external prompt.",
+    "Microbatch accumulation is mathematically token-weighted equivalent. GPU/batch floating-point and sampling differences mean bit-for-bit equality to an A100 reference run is not claimed."
+  ],
+  "no_blocking_SFT_source_finding": true,
+  "GPU_used": false,
+  "base_weights_loaded": false,
+  "actual_training_executed": false,
+  "external_adapter_predictions_or_CSV_used": false,
+  "any_expression_evaluated": false
+}

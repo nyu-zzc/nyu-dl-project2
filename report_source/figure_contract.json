@@ -1,13 +1,18 @@
 {
-  "claim": "Training rewards alone did not identify the checkpoint that retained 291 of 300 development answers.",
-  "archetype": "paired training-dynamics and checkpoint-comparison panels",
+  "schema": 1,
   "backend": "python",
-  "source": "report_evidence.json / reward_source_data.csv",
-  "population": "All seven final controlled GRPO arms; all 64 rollout records per arm and all 21 scheduled validation checkpoints.",
-  "aggregation": "Each raw mean_reward is the recorded mean over 128 sampled completions. The plotted line is a non-overlapping 4-update arithmetic mean (512 completions); all 448 original values are retained in source data. Validation curves use exact correct counts out of the same 300 examples.",
-  "exclusions": "None",
-  "uncertainty": "One run per arm; no confidence intervals or significance claims. Validation was reused for development.",
-  "exports": ["figures/reward_curves.png", "figures/reward_curves.pdf", "figures/reward_curves.svg"],
-  "style": "White background, shared legend, color and line-style encodings, no raster manipulation or generated data.",
-  "causal_limit": "Online sampled trajectories diverge after updates, and intervention arms differ in regularization and optimizer state. Reward is not greedy validation accuracy."
+  "backend_reason": "User requested the existing Python report workflow; style-only adaptation of the earlier approved report.",
+  "conclusion": "Show the measured training reward and all scheduled validation results, without implying that reward is accuracy or that a single seed establishes generalization.",
+  "evidence_chain": ["Completed native GRPO rollout records", "All six complete 300-row checkpoint evaluations", "Three completed SFT-only evaluations under the same fixed prompt"],
+  "panels": [
+    {"id": "a", "archetype": "time series", "data": "all 300 rollout means; raw values plus explicitly labeled non-overlapping five-update means", "x": "GRPO optimizer update", "y": "Mean shaped training reward (0-1)"},
+    {"id": "b", "archetype": "time series", "data": "all six scheduled GRPO validation counts and SFT3 reference", "x": "GRPO optimizer update", "y": "Exact matches / 300"},
+    {"id": "c", "archetype": "stage comparison", "data": "same-prompt frozen base, SFT1, SFT2, SFT3, selected GRPO", "x": "Executed stage", "y": "Exact matches / 300"}
+  ],
+  "dimensions_inches": [7.2, 5.5],
+  "exports": ["editable SVG", "vector PDF", "600 dpi PNG", "source CSV"],
+  "style": "White background; restrained teal/blue/gray; no gradients or decorative effects; legible final-size labels.",
+  "data_integrity": "No synthetic results, omitted scheduled checkpoints, interpolation of missing results, expression evaluation, external predictions or test labels. Final plot only after the report evidence completion gate passes.",
+  "statistics": "One run per stage; no confidence intervals, significance tests or population-level causal inference. Distillation rounds change teacher, corpus and compute.",
+  "review": "Static source validation followed by visual inspection of final figures and every rendered PDF page. A pending review is never a completed review."
 }

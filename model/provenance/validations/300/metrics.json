@@ -1,0 +1,21 @@
+{
+  "count": 300,
+  "valid_format": 300,
+  "invalid": 0,
+  "correct": 298,
+  "accuracy": 0.9933333333333333,
+  "per_difficulty": {
+    "easy": {
+      "count": 100,
+      "correct": 100
+    },
+    "medium": {
+      "count": 100,
+      "correct": 100
+    },
+    "hard": {
+      "count": 100,
+      "correct": 98
+    }
+  }
+}

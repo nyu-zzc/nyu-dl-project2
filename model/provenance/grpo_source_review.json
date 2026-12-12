@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "passed": true,
+  "scope": "Independent CPU source review of fixed300-step GRPO entry; does not imply future data/weights have passed preflight or training has executed",
+  "source_sha256": {
+    "train_grpo.py": "8c6736364359fc993f3b10fcad58e5c0d12bf1d1d478dee07ee51585eafd880e",
+    "pipeline_common.py": "764401f36c161e0f72aee9aae6417a812a560ff573c0058198cc9cb10692ab3d",
+    "demo_format.py": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "base_snapshot_manifest.json": "5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9",
+    "official/reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+    "trace_pool.py": "068dd58da040e0b1b9d62c15aacd245c265f7736fbff4ffd140c2ee962e81dbf"
+  },
+  "tests_sha256": "d4ee384356dc58e374b9f451750d7f0dc79582e6411eb1dc012932a209acb220",
+  "installed_trl_trainer_sha256": "8feda324228e274193954a5f00b5768f4f99042b38216d7890c6d87700471897",
+  "checks": {
+    "independent_training_unittests": 4,
+    "installed_prepare_inputs_with_production_sampler": {
+      "optimizer_updates": 2,
+      "generation_calls": 2,
+      "dataloader_microsteps": 32,
+      "microbatch": 8,
+      "native_completions_per_update": 128,
+      "unique_loss_uses_per_update": 128,
+      "sampler_repeats_generation_blocks": 16,
+      "passed": true
+    },
+    "fixed_plan": {
+      "updates": 300,
+      "groups_per_update": 8,
+      "group_size": 16,
+      "completions_per_update": 128,
+      "learning_rate": 2e-05,
+      "beta": 0,
+      "temperature": 1,
+      "gradient_accumulation": 16,
+      "seed": 42,
+      "cosine_warmup_ratio": 0.05
+    },
+    "training_data": "Only pinned official train1800; no validation/test reads in entry",
+    "reward": "Exact prescribed reference closeness reward, with original official parser; provided official train answers only",
+    "source_schedule": "2400 draws with replacement using frozen seed52 ownSFT8sample p and max(.15,2*sqrt(p*(1-p))); not uniform coverage or dynamic refill",
+    "objective": "Unchanged installed GRPOTrainer._compute_loss; mu1, original group standard deviation, mean per-sequence normalization, beta0 so no reference penalty",
+    "native_evidence": "Original token/text/source/prompt binding; tensor evidence_index survives installed shuffle and split; each native completion used once",
+    "parameters": "995328 learned LoRA parameters/240 tensors; original base frozen and final tensor hash checked"
+  },
+  "limitations": [
+    "Actual seed52 collection and ownSFT initialization are not yet available; mandatory entry preflight must verify them before GRPO starts",
+    "Four collection rounds and three fresh-base SFT rounds differ jointly from prior R17; not a single-factor reproduction",
+    "Collection/inference use native dual EOS; installed GRPO uses tokenizer EOS151645 and records its generation config",
+    "No full GPU training, GPU memory limit, or convergence result is established by this CPU review"
+  ]
+}

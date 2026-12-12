@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "passed": true,
+  "scope": "Independent read-only serial runner/source lineage review and three CPU gate tests; not actual pipeline completion",
+  "runner_sha256": "12ebc1fa9fe94a9d9679f26198777425d07ef60bcb22d02705b3f119507a3587",
+  "source_sha256": {
+    "train_grpo.py": "8c6736364359fc993f3b10fcad58e5c0d12bf1d1d478dee07ee51585eafd880e",
+    "trace_pool.py": "068dd58da040e0b1b9d62c15aacd245c265f7736fbff4ffd140c2ee962e81dbf",
+    "pipeline_common.py": "764401f36c161e0f72aee9aae6417a812a560ff573c0058198cc9cb10692ab3d",
+    "demo_format.py": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "infer_fixed.py": "e56bb4961310a3e3d6bd19d9fbc27c53cb98c6281e38305894e7e07a2facac75",
+    "train_sft.py": "06f3032c3330be1600a37e213cb8b98180e3b3107bbe5d7ff0de0f8ff9660555"
+  },
+  "test_sha256": "d6bbf9006c3c8081f1810cb7f638d8f91d6025953f2e834e2fb968053b2a357a",
+  "independent_CPU_tests": {
+    "count": 3,
+    "passed": 3,
+    "command": "python -B -m unittest test_pipeline -v",
+    "exit_code": 0
+  },
+  "stage_count": 18,
+  "sequence": "base validation; three rounds each collect/SFT/validation; seed52 weighting collection; GRPO300; six GRPO checkpoint validations",
+  "confirmed": [
+    "Round1 distills from base; round2/3 teacher paths point to precisely previous own SFT adapter; seed52 uses SFT3, and GRPO uses the same SFT3.",
+    "Each SFT command has cumulative collection folders1/2/3 and no initializer adapter, so each invokes the fresh-base training path.",
+    "Completed reuse verifies current source and evidence bytes, prompt SHA and previous teacher adapter hash; partial/failed output is rejected and preserved.",
+    "SFT completion consumes collection manifest SHA receipts in exact sequence; GRPO consumes the seed52 collection manifest and initial adapter identity.",
+    "All evaluations use the pinned full300 validation split; no test command or --allow-test appears. Only six post-GRPO checkpoints are eligible for selection.",
+    "Checkpoint inference verifies its own metadata and loads via unchanged base_load; it does not compare an earlier checkpoint against the final adapter hash via own_adapter.",
+    "Selection uses correct count, hard count, fewer invalid, earlier step; pipeline does not generate a test submission."
+  ],
+  "limitations": [
+    "Checks are source/CPU gates. Actual stage outputs still require completion and revalidation; no prepared stage is counted as training.",
+    "Runner plan/source paths are local experiment provenance, not a newly claimed portable upload package."
+  ],
+  "GPU_used": false,
+  "training_or_inference_executed": false
+}

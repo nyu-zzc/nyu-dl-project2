@@ -1,44 +1,47 @@
-REPORT SOURCE BUNDLE
+Round18 report and executed evidence notebook (CPU-only builder)
 
-This six-page English report is rebuilt from saved experiment evidence. It does
-not run a model, generate predictions, or modify historical experiment files.
+This directory contains lock-external reporting code. It does not modify the
+training project, public repository, model weights or predictions. It does not
+run training, model inference, test generation or packaging.
 
-Local layout:
-  report_evidence.json             Collected run metrics, all 448 rollout rows,
-                                  native examples and source SHA-256 ledger.
-  metadata.json                    Author and independently verified public URL.
-  reward_source_data.csv           Complete training-curve source table.
-  figure_contract.json             Predeclared figure design/aggregation limits.
-  extract_report_evidence.py       Separate read-only historical extractor.
-  plot_report.py                   Python-only quantitative plotting.
-  build_report.py                  Portable ReportLab builder.
-  figures/reward_curves.{png,pdf,svg}
-  report.pdf                      Six-page report.
-  renderedpages/page-{1..6}.png     Actual Poppler page renders.
+Readiness check, from any working directory:
+  python /path/to/report/build_all.py
 
-Rebuild from this directory:
+Only after the completed pipeline has all 18 stages, all six full validation
+runs, completed GRPO300 and the recorded eligible selection:
+  python /path/to/report/build_all.py --build --data-dir /path/to/official/data
+
+The extractor reuses the SHA-pinned reviewed candidate gate, checks source and
+artifact hashes, and recomputes all new development metrics from saved native
+outputs with the supplied parser and labels. No expressions are evaluated.
+Baseline values come from the existing own-run evidence inventory, not external
+repository result claims. The selected adapter count is read from its saved
+safetensors header. Missing or incomplete stages reject the final build.
+
+Generated artifacts:
+  report.pdf                         Seven pages, including references
+  report_evidence.json               Actual, completed, hash-bound data
+  executed_evidence.ipynb             Really executed CPU saved-evidence cells
+  figures/reward_curves.{png,pdf,svg}  600 dpi raster and editable/vector formats
+  figures/*source_data.csv           All plot source values
+  rendered_pages/page-1.png ...       Every rendered page for visual review
+  report_build.json                  Build receipt (pending visual review)
+
+Inspect every rendered page and the figure before delivering. A build receipt
+is not a visual-inspection PASS. Save a separate visual_review.json afterwards.
+
+For rebuilding an extracted report source folder with existing verified data:
   python plot_report.py --evidence report_evidence.json --output figures
   python build_report.py --evidence report_evidence.json --metadata metadata.json --figures figures --output report.pdf
+  python build_notebook.py --evidence report_evidence.json --output executed_evidence.ipynb
 
-Equivalent canonical repository layout:
-  python report_source/builder/plot_report.py --evidence report_source/evidence/report_evidence.json --output report_source/figures
-  python report_source/builder/build_report.py --evidence report_source/evidence/report_evidence.json --metadata report_source/evidence/metadata.json --figures report_source/figures --output report.pdf
+Dependencies for reporting: reportlab, matplotlib, PyMuPDF, nbformat, nbclient,
+ipykernel, safetensors; exact training versions remain in the experiment
+manifests. The notebook is beside report_evidence.json, so it executes portably
+inside report_source/; its plot references figures/reward_curves.png. It never
+claims to have executed the historical GPU training in notebook cells.
 
-Rendering/QA after every PDF rebuild:
-  pdftoppm -png -r 105 report.pdf renderedpages/page
-  Inspect every page at readable size. Automatic bounds checks alone are not
-  evidence that all tables, native-output boxes and citations are readable.
-
-Dependencies for reporting: reportlab, matplotlib, numpy; Poppler for rendering.
-The quantitative figure includes every arm and every scheduled checkpoint.
-Non-overlapping means of four training updates are explicitly disclosed.
-The figure exports editable PDF/SVG and a 600-dpi PNG for the notebook.
-
-The public repository has been created and connector-verified:
-  https://github.com/nyu-zzc/nyu-dl-project2
-Repository ID: 1493668784; owner: nyu-zzc; visibility: public.
-The metadata and first-page link now use this verified address.
-
-All final scores are development validation, never an asserted Kaggle score.
-The SFT-only stage began from an already GRPO-trained adapter. Final GRPO retains
-the SFT56 score; it does not improve over SFT56 on the reused validation set.
+The new Kaggle result remains pending by default. An online score can only be
+reported with an explicit user-provided observation recorded in metadata.json.
+Development accuracy must not be substituted for Kaggle accuracy or filenames.
+The public repository is referenced, not modified by this builder.

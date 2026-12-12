@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/adhyayanverma/grpo-arithmetic-lora",
+  "commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "downloaded_files": [
+    {
+      "path": "README.md",
+      "blob_sha": "c1fdcfc4000184449e11a7534798baef7e6ea2f9"
+    },
+    {
+      "path": "solution.py",
+      "blob_sha": "cb52a859f173291e105d3f3b7dc35896dc593f4a"
+    },
+    {
+      "path": "reward.py",
+      "blob_sha": "588798da24fc19f28e2ea145cc583b5da1beae9b"
+    },
+    {
+      "path": "baseline.py",
+      "blob_sha": "462201120dbbebf4a340745177434bfc36975e44"
+    },
+    {
+      "path": "requirements.txt",
+      "blob_sha": "cb5d0c890497d436c1eb7e10c38676b7bdf97c28"
+    }
+  ],
+  "not_downloaded": [
+    "external adapter weights",
+    "external submission.csv",
+    "external train/validation/test.csv"
+  ]
+}

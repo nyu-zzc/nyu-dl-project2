@@ -1,0 +1,392 @@
+{
+  "status": "completed",
+  "count": 300,
+  "data_sha256": "0c2139d34d23c79f4ba95cef71052e0a715ee4f5d57afa69df458c29d7916731",
+  "prompt_sha256": "bf44a5b3794cf903328813cd4cde10dcd2f515f3dcf0f0d634ea4e36a63eedf7",
+  "prompt": {
+    "system": "You are a careful calculator. Follow the standard order of operations: brackets first, then multiplication, then addition and subtraction. Write one small step per line as \"a op b = c\". Split a hard multiplication into tens and ones. End with a separate line \"FINAL: \" followed by the integer answer and nothing else.",
+    "shots": [
+      {
+        "source_id": "train_0008",
+        "expression": "16 + 37",
+        "native_text": "16 + 37 = 53\nFINAL: 53",
+        "prompt_text": "16 + 37 = 53\nFINAL: 53",
+        "format_projection": null,
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 8,
+        "provided_answer": 53,
+        "expression_type": "A+B",
+        "completion_ids_sha256": "442ab7387cd3f07c2a3d1bd8413ec7c56130c28bb452d1c6fe9a0a113235279a",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": false
+      },
+      {
+        "source_id": "train_0002",
+        "expression": "66 - 41",
+        "native_text": "66 - 41 = 25\nFINAL: 25",
+        "prompt_text": "66 - 41 = 25\nFINAL: 25",
+        "format_projection": null,
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 2,
+        "provided_answer": 25,
+        "expression_type": "A-B",
+        "completion_ids_sha256": "908725102e617011bd25905d9aa76dc3d0a0d9f90df026658f442385c824fd0f",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": false
+      },
+      {
+        "source_id": "train_0012",
+        "expression": "19 * 7",
+        "native_text": "19 * 7 = (10 * 7) + (9 * 7)\n= 70 + 63\n= 133\nFINAL: 133",
+        "prompt_text": "10 * 7 = 70\n9 * 7 = 63\n70 + 63 = 133\nFINAL: 133",
+        "format_projection": {
+          "text": "10 * 7 = 70\n9 * 7 = 63\n70 + 63 = 133\nFINAL: 133",
+          "transform": "own_chained_equations_projection_v1",
+          "pattern_index": 0,
+          "normalized_native_source": "19 * 7 = (10 * 7) + (9 * 7) = 70 + 63 = 133 FINAL: 133",
+          "source_spans": {
+            "a": {
+              "literal": "19",
+              "span": [
+                0,
+                2
+              ]
+            },
+            "b": {
+              "literal": "7",
+              "span": [
+                5,
+                6
+              ]
+            },
+            "d": {
+              "literal": "10",
+              "span": [
+                10,
+                12
+              ]
+            },
+            "e": {
+              "literal": "9",
+              "span": [
+                21,
+                22
+              ]
+            },
+            "p": {
+              "literal": "70",
+              "span": [
+                30,
+                32
+              ]
+            },
+            "q": {
+              "literal": "63",
+              "span": [
+                35,
+                37
+              ]
+            },
+            "f": {
+              "literal": "133",
+              "span": [
+                40,
+                43
+              ]
+            }
+          },
+          "equation_field_mapping": [
+            [
+              "d",
+              "*",
+              "b",
+              "p"
+            ],
+            [
+              "e",
+              "*",
+              "b",
+              "q"
+            ],
+            [
+              "p",
+              "+",
+              "q",
+              "f"
+            ]
+          ],
+          "arithmetic_computed": false,
+          "process_correctness_verified": false
+        },
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 12,
+        "provided_answer": 133,
+        "expression_type": "A*B",
+        "completion_ids_sha256": "9c73977f655cc871251015bf3c1cdc36235abd0a151de5c97986e5ce7e402ff1",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": true
+      },
+      {
+        "source_id": "train_0014",
+        "expression": "13 + 7 * 8",
+        "native_text": "13 + 7 * 8 = 13 + (7 * 8) = 13 + 56 = 69\nFINAL: 69",
+        "prompt_text": "7 * 8 = 56\n13 + 56 = 69\nFINAL: 69",
+        "format_projection": {
+          "text": "7 * 8 = 56\n13 + 56 = 69\nFINAL: 69",
+          "transform": "own_chained_equations_projection_v1",
+          "pattern_index": 1,
+          "normalized_native_source": "13 + 7 * 8 = 13 + (7 * 8) = 13 + 56 = 69 FINAL: 69",
+          "source_spans": {
+            "a": {
+              "literal": "13",
+              "span": [
+                0,
+                2
+              ]
+            },
+            "b": {
+              "literal": "7",
+              "span": [
+                5,
+                6
+              ]
+            },
+            "c": {
+              "literal": "8",
+              "span": [
+                9,
+                10
+              ]
+            },
+            "p": {
+              "literal": "56",
+              "span": [
+                33,
+                35
+              ]
+            },
+            "f": {
+              "literal": "69",
+              "span": [
+                38,
+                40
+              ]
+            }
+          },
+          "equation_field_mapping": [
+            [
+              "b",
+              "*",
+              "c",
+              "p"
+            ],
+            [
+              "a",
+              "+",
+              "p",
+              "f"
+            ]
+          ],
+          "arithmetic_computed": false,
+          "process_correctness_verified": false
+        },
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 14,
+        "provided_answer": 69,
+        "expression_type": "A+B*C",
+        "completion_ids_sha256": "2cac078c72a1ceba122de33934f0d57b5c5789add5bbb9022b40563f65f35af3",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": true
+      },
+      {
+        "source_id": "train_0230",
+        "expression": "(82 - 73) * 9",
+        "native_text": "82 - 73 = 9\n9 * 9 = 81\nFINAL: 81",
+        "prompt_text": "82 - 73 = 9\n9 * 9 = 81\nFINAL: 81",
+        "format_projection": null,
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 2030,
+        "provided_answer": 81,
+        "expression_type": "(A-B)*C",
+        "completion_ids_sha256": "42e2bc04caf4280e9288e0e8a2478116f4e2198449227cc6194edf411cff69b5",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": false
+      },
+      {
+        "source_id": "train_1267",
+        "expression": "51 * 56 - 81",
+        "native_text": "51 * 56 - 81 = (51 * 50) + (51 * 6) - 81\n= 2550 + 306 - 81\n= 2856 - 81\n= 2775\nFINAL: 2775",
+        "prompt_text": "51 * 50 = 2550\n51 * 6 = 306\n2550 + 306 = 2856\n2856 - 81 = 2775\nFINAL: 2775",
+        "format_projection": {
+          "text": "51 * 50 = 2550\n51 * 6 = 306\n2550 + 306 = 2856\n2856 - 81 = 2775\nFINAL: 2775",
+          "transform": "own_chained_equations_projection_v1",
+          "pattern_index": 2,
+          "normalized_native_source": "51 * 56 - 81 = (51 * 50) + (51 * 6) - 81 = 2550 + 306 - 81 = 2856 - 81 = 2775 FINAL: 2775",
+          "source_spans": {
+            "a": {
+              "literal": "51",
+              "span": [
+                0,
+                2
+              ]
+            },
+            "b": {
+              "literal": "56",
+              "span": [
+                5,
+                7
+              ]
+            },
+            "c": {
+              "literal": "81",
+              "span": [
+                10,
+                12
+              ]
+            },
+            "d": {
+              "literal": "50",
+              "span": [
+                21,
+                23
+              ]
+            },
+            "e": {
+              "literal": "6",
+              "span": [
+                33,
+                34
+              ]
+            },
+            "p": {
+              "literal": "2550",
+              "span": [
+                43,
+                47
+              ]
+            },
+            "q": {
+              "literal": "306",
+              "span": [
+                50,
+                53
+              ]
+            },
+            "s": {
+              "literal": "2856",
+              "span": [
+                61,
+                65
+              ]
+            },
+            "f": {
+              "literal": "2775",
+              "span": [
+                73,
+                77
+              ]
+            }
+          },
+          "equation_field_mapping": [
+            [
+              "a",
+              "*",
+              "d",
+              "p"
+            ],
+            [
+              "a",
+              "*",
+              "e",
+              "q"
+            ],
+            [
+              "p",
+              "+",
+              "q",
+              "s"
+            ],
+            [
+              "s",
+              "-",
+              "c",
+              "f"
+            ]
+          ],
+          "arithmetic_computed": false,
+          "process_correctness_verified": false
+        },
+        "source_file": "C:\\Users\\limerance\\Documents\\Codex\\2026-12-09\\https-www-kaggle-com-competitions-nyu\\work\\round8\\runs\\style_feasibility\\raw_generations.jsonl",
+        "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
+        "raw_index": 3067,
+        "provided_answer": 2775,
+        "expression_type": "A*B-C",
+        "completion_ids_sha256": "72e58cfba4f09ed0ddac87c7a4c18f55535273780be8c4fed9b1e183ff2228a4",
+        "process_correctness_verified": false,
+        "generated_by_own_permitted_model": true,
+        "reformatted": true
+      }
+    ],
+    "source_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+    "source_repository": "https://github.com/adhyayanverma/grpo-arithmetic-lora",
+    "selection": "Before any R18 validation: operator sequence preference, hard second-factor projection preference, then source ID and raw index. Original training sources/labels only.",
+    "candidate_counts": {
+      "A+B": 197,
+      "A-B": 281,
+      "A*B": 165,
+      "A+B*C": 290,
+      "(A-B)*C": 1,
+      "A*B-C": 4
+    },
+    "train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+    "source_audit_sha256": "39f7364823ce538529015484c27b25564316f4b61c341c307b00fd24617d216b",
+    "external_worked_examples_used": false,
+    "validation_or_test_read": false,
+    "arithmetic_expressions_evaluated": false,
+    "fixed_demonstrations_structurally_reformatted": true,
+    "native_source_traces_preserved": true,
+    "format_module_sha256": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "builder_sha256": "56f2d59a984163a31a1f7584912dbf811203e00cac605d67aedd4eaa00f9c89b"
+  },
+  "max_new_tokens": 128,
+  "do_sample": false,
+  "num_return_sequences": 1,
+  "num_beams": 1,
+  "batch_size": 8,
+  "seed": 42,
+  "source_sha256": {
+    "infer_fixed.py": "e56bb4961310a3e3d6bd19d9fbc27c53cb98c6281e38305894e7e07a2facac75",
+    "pipeline_common.py": "764401f36c161e0f72aee9aae6417a812a560ff573c0058198cc9cb10692ab3d",
+    "demo_format.py": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
+    "common.py": "506b313f5fdd64fb826e0869b3814cc1304dfff27bd09197ca7ea508f7fb30d8",
+    "snapshot_guard.py": "518b216a866887a2c6c7cbb9aa9b3e6bf5a5a4f683e2fa6c4002c6ec26c80947",
+    "base_snapshot_manifest.json": "5164f290aee95995d26bc6abf37ce500094cfc0640b494009a8b7c6c8a72c0e9",
+    "official/reward.py": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db"
+  },
+  "adapter_files_sha256": {
+    "adapter_model.safetensors": "af181c93164a99ed5efc61c0b2cd1958c2e3e239f76984dd6bccc45b635fe1af",
+    "adapter_config.json": "9289e023817f23d912e1d3765387b68e4761d0be86174bad5def2175688e7c72"
+  },
+  "native_eos_token_ids": [
+    151645,
+    151643
+  ],
+  "answer_repairs": 0,
+  "resampling": false,
+  "seconds": 76.32800000000861,
+  "evidence_sha256": {
+    "predictions.jsonl": "8e61a55ca65bd6956282a5cedd4c37014162d80af5db5deef1ace4258acdca0e",
+    "predictions.csv": "be9abc14e92f3c2e8b16c9fb458459a00642eb3e1b19c478ce72b8ed8f4d2b46",
+    "metrics.json": "037e8ccefd8384b26444b64ffb06288e7512817cf25d5da99ec3ec5e8c5edada"
+  }
+}

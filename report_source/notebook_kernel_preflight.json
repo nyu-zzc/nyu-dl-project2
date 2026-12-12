@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "passed": true,
+  "scope": "Ephemeral CPU notebook-kernel smoke test reading actual SFT1 metrics; not the final evidence notebook",
+  "execution_count": 1,
+  "outputs": [
+    {
+      "output_type": "stream",
+      "name": "stdout",
+      "text": "CPU-only completed SFT1 evidence: 296 / 300\n"
+    }
+  ],
+  "runtime_files": "temporary workspace-only directories; removed after kernel exit",
+  "prior_issue": "Default global IPython directory creation denied; explicit workspace runtime resolves without escalation",
+  "final_notebook_executed": false,
+  "gpu_used": false
+}
