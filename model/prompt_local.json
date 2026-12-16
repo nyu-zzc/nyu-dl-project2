@@ -1,41 +1,41 @@
 {
   "system": "You are a careful calculator. Follow the standard order of operations: brackets first, then multiplication, then addition and subtraction. Write one small step per line as \"a op b = c\". Split a hard multiplication into tens and ones. End with a separate line \"FINAL: \" followed by the integer answer and nothing else.",
+  "source_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
+  "source_repository": "https://github.com/adhyayanverma/grpo-arithmetic-lora",
+  "train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+  "format_module_sha256": "d34b461e921aedfdbf60f53345267bb7647e5355a4537f94a31e636150ed80e4",
   "shots": [
     {
       "source_id": "train_0008",
       "expression": "16 + 37",
+      "provided_answer": 53,
+      "expression_type": "A+B",
       "native_text": "16 + 37 = 53\nFINAL: 53",
       "prompt_text": "16 + 37 = 53\nFINAL: 53",
       "format_projection": null,
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 8,
-      "provided_answer": 53,
-      "expression_type": "A+B",
-      "completion_ids_sha256": "442ab7387cd3f07c2a3d1bd8413ec7c56130c28bb452d1c6fe9a0a113235279a",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": false
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 0,
+      "completion_ids_sha256": "442ab7387cd3f07c2a3d1bd8413ec7c56130c28bb452d1c6fe9a0a113235279a"
     },
     {
       "source_id": "train_0002",
       "expression": "66 - 41",
+      "provided_answer": 25,
+      "expression_type": "A-B",
       "native_text": "66 - 41 = 25\nFINAL: 25",
       "prompt_text": "66 - 41 = 25\nFINAL: 25",
       "format_projection": null,
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 2,
-      "provided_answer": 25,
-      "expression_type": "A-B",
-      "completion_ids_sha256": "908725102e617011bd25905d9aa76dc3d0a0d9f90df026658f442385c824fd0f",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": false
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 1,
+      "completion_ids_sha256": "908725102e617011bd25905d9aa76dc3d0a0d9f90df026658f442385c824fd0f"
     },
     {
       "source_id": "train_0012",
       "expression": "19 * 7",
+      "provided_answer": 133,
+      "expression_type": "A*B",
       "native_text": "19 * 7 = (10 * 7) + (9 * 7)\n= 70 + 63\n= 133\nFINAL: 133",
       "prompt_text": "10 * 7 = 70\n9 * 7 = 63\n70 + 63 = 133\nFINAL: 133",
       "format_projection": {
@@ -117,19 +117,16 @@
         "arithmetic_computed": false,
         "process_correctness_verified": false
       },
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 12,
-      "provided_answer": 133,
-      "expression_type": "A*B",
-      "completion_ids_sha256": "9c73977f655cc871251015bf3c1cdc36235abd0a151de5c97986e5ce7e402ff1",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": true
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 2,
+      "completion_ids_sha256": "9c73977f655cc871251015bf3c1cdc36235abd0a151de5c97986e5ce7e402ff1"
     },
     {
       "source_id": "train_0014",
       "expression": "13 + 7 * 8",
+      "provided_answer": 69,
+      "expression_type": "A+B*C",
       "native_text": "13 + 7 * 8 = 13 + (7 * 8) = 13 + 56 = 69\nFINAL: 69",
       "prompt_text": "7 * 8 = 56\n13 + 56 = 69\nFINAL: 69",
       "format_projection": {
@@ -191,35 +188,29 @@
         "arithmetic_computed": false,
         "process_correctness_verified": false
       },
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 14,
-      "provided_answer": 69,
-      "expression_type": "A+B*C",
-      "completion_ids_sha256": "2cac078c72a1ceba122de33934f0d57b5c5789add5bbb9022b40563f65f35af3",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": true
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 3,
+      "completion_ids_sha256": "2cac078c72a1ceba122de33934f0d57b5c5789add5bbb9022b40563f65f35af3"
     },
     {
       "source_id": "train_0230",
       "expression": "(82 - 73) * 9",
+      "provided_answer": 81,
+      "expression_type": "(A-B)*C",
       "native_text": "82 - 73 = 9\n9 * 9 = 81\nFINAL: 81",
       "prompt_text": "82 - 73 = 9\n9 * 9 = 81\nFINAL: 81",
       "format_projection": null,
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 2030,
-      "provided_answer": 81,
-      "expression_type": "(A-B)*C",
-      "completion_ids_sha256": "42e2bc04caf4280e9288e0e8a2478116f4e2198449227cc6194edf411cff69b5",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": false
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 4,
+      "completion_ids_sha256": "42e2bc04caf4280e9288e0e8a2478116f4e2198449227cc6194edf411cff69b5"
     },
     {
       "source_id": "train_1267",
       "expression": "51 * 56 - 81",
+      "provided_answer": 2775,
+      "expression_type": "A*B-C",
       "native_text": "51 * 56 - 81 = (51 * 50) + (51 * 6) - 81\n= 2550 + 306 - 81\n= 2856 - 81\n= 2775\nFINAL: 2775",
       "prompt_text": "51 * 50 = 2550\n51 * 6 = 306\n2550 + 306 = 2856\n2856 - 81 = 2775\nFINAL: 2775",
       "format_projection": {
@@ -321,35 +312,10 @@
         "arithmetic_computed": false,
         "process_correctness_verified": false
       },
-      "source_file": "evidence/demo_source_22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480.jsonl",
-      "source_file_sha256": "22c508187c8b526a51b29c84445dc8c8c409622994ba588a3139e9ea6c491480",
-      "raw_index": 3067,
-      "provided_answer": 2775,
-      "expression_type": "A*B-C",
-      "completion_ids_sha256": "72e58cfba4f09ed0ddac87c7a4c18f55535273780be8c4fed9b1e183ff2228a4",
-      "process_correctness_verified": false,
-      "generated_by_own_permitted_model": true,
-      "reformatted": true
+      "source_file": "demonstrations.jsonl",
+      "source_file_sha256": "791ee163504edb7891825df5e240f675193e2fe2559769f9aa493704c2cccae2",
+      "raw_index": 5,
+      "completion_ids_sha256": "72e58cfba4f09ed0ddac87c7a4c18f55535273780be8c4fed9b1e183ff2228a4"
     }
-  ],
-  "source_commit": "d759a3d99a7a93ccb38744dfc92651515af0e5f1",
-  "source_repository": "https://github.com/adhyayanverma/grpo-arithmetic-lora",
-  "selection": "Before any R18 validation: operator sequence preference, hard second-factor projection preference, then source ID and raw index. Original training sources/labels only.",
-  "candidate_counts": {
-    "A+B": 197,
-    "A-B": 281,
-    "A*B": 165,
-    "A+B*C": 290,
-    "(A-B)*C": 1,
-    "A*B-C": 4
-  },
-  "train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
-  "source_audit_sha256": "39f7364823ce538529015484c27b25564316f4b61c341c307b00fd24617d216b",
-  "external_worked_examples_used": false,
-  "validation_or_test_read": false,
-  "arithmetic_expressions_evaluated": false,
-  "fixed_demonstrations_structurally_reformatted": true,
-  "native_source_traces_preserved": true,
-  "format_module_sha256": "3f9f6de313b2b1740e1121eee3f249e005596e78a662ed650dc4486814099714",
-  "builder_sha256": "56f2d59a984163a31a1f7584912dbf811203e00cac605d67aedd4eaa00f9c89b"
+  ]
 }

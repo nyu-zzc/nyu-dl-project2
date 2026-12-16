@@ -1,0 +1,13 @@
+{
+  "stage": "grpo",
+  "step": 50,
+  "train_sha256": "091ec0cc4610cdcc061d90d5e816e4de31111988b66d01bc0e3e21f4ba3a10c6",
+  "parameter_audit": {
+    "saved_lora_parameters": 995328
+  },
+  "adapter_files_sha256": {
+    "adapter_model.safetensors": "b8129cd6beec56077f015c1df2c48144cca72d0687c3f454cf5ca441469f4f5b",
+    "adapter_config.json": "be3f7bfe25e026917e7443f6509c52f5a9b8627c0034be8ff9222a4b6641047d"
+  },
+  "prompt_sha256": "6e2d2b039b3a1ee43ac5cc0bf8b767e6af192dd7b6c256e221f0b4d47f34a8fb"
+}

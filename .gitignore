@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+/base/
+/data/
+/runs/
+/validation_run/
+/test_run/
+/model/logs/
+/model/pipeline_*.json
+/model/selection.json

@@ -1,46 +1,66 @@
-# Zicheng Zhou — Project2 final course upload
+# Arithmetic reasoning with Qwen2.5-0.5B-Instruct
 
-Public repository: https://github.com/nyu-zzc/nyu-dl-project2
+Zicheng Zhou · NYU Tandon · Deep Learning · Fall 2026
 
-## Files to submit
+The step 50 GRPO checkpoint answered **299 of 300** validation questions correctly. The last SFT round got 298 right. Both models used the same six examples. The one remaining error came from the first partial product in `57 × 79`.
 
-- Kaggle: upload **submission.csv** (600 rows; exactly id,answer). The separately exported neutral `_submission.csv` is byte-identical.
-- Brightspace/course report: **report.pdf**,7pages including references. Use the current public repository URL above where requested.
-- **executed_evidence.ipynb**: actually executed CPU summaries of saved training artifacts. It does not rerun GPU training.
-- **model/**: selected GRPO checkpoint and exact inference/replay sources. Its child README correctly describes the original model-only archive as containing no submission CSV; this parent course package adds the verified CSV/report.
-- **predict.py**: delivered general CSV inference entry; it uses the unchanged model/project helpers, supports teacher hidden questions, and was checked against all300 original native validation outputs before the600 pass.
-- **report_source/**: evidence JSON, figures/source CSVs, builders, notebook, page renders and visual review.
-- **final_test/**: original600 native output records, original CSV, metrics and inference manifest.
+Open [results.ipynb](results.ipynb) to see the reward curve, inspect the missed question and count the LoRA parameters directly from the weights. The notebook runs on CPU with the files in `results/` and `adapter/`. [report.pdf](report.pdf) covers the experiments. [report_zh.pdf](report_zh.pdf) is the Chinese translation.
 
-Selected checkpoint: GRPO50 of the completed300-update run. Development validation: **299/300 (99.67%)**, with995,328 saved LoRA parameters. This is not a Kaggle score. No new online score is inferred; any separately user-reported score belongs to its explicitly identified submission.
+| Validation run | Easy | Medium | Hard | Overall |
+| --- | ---: | ---: | ---: | ---: |
+| Starter prompt, frozen | 95 | 41 | 3 | 139/300 |
+| Starter GRPO, step 150 | 95 | 45 | 3 | 143/300 |
+| Six examples, frozen | 100 | 100 | 58 | 258/300 |
+| SFT round 3 | 100 | 100 | 98 | 298/300 |
+| GRPO, step 50 | 100 | 100 | 99 | 299/300 |
 
-The CSV was copied unchanged from the original one-pass greedy inference output. All600 IDs/order match the official test and sample template; each answer equals the original official parser applied to that row's native generated text. Invalid outputs: 0. No answer computation, repair, ensemble or additional generation was performed by packaging.
+Each difficulty has 100 questions. [checkpoints.csv](results/checkpoints.csv) lists every validation run with the six-example prompt.
 
-## Environment and pinned base
+## Setup
 
-Python3.12; actual GPU training used NVIDIA GeForce RTX 5070 Ti. Install PyTorch CUDA12.8 explicitly, then the other pinned libraries:
+I used Python 3.12.10 and an RTX 5070 Ti. Run the commands below from the project root in a fresh environment. Training and prediction use CUDA with BF16. Put the original course files `train.csv`, `validation.csv` and `test.csv` in `data/`. Keep the CSVs in their original encoding and row order.
 
 ```sh
-python -m pip install torch==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
-python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Qwen/Qwen2.5-0.5B-Instruct', revision='7ae557604adf67be50417f59c2c2f167def9a775', local_dir='local_base')"
+python model/download.py base
 ```
 
-Base weights and official competition datasets are not bundled. The exact source snapshot guard must pass; downloading by the revision alone does not replace the file hashes.
+The download script checks the seven files against [the pinned revision](model/project/base_snapshot_manifest.json). For an existing snapshot, run `python model/download.py base --check`.
 
-## Verification and reproduction
-
-The top FILE_SHA256.json binds every file except itself; the ZIP was reopened and each member hash verified. Preserve `.gitattributes` (`* -text`) when publishing through Git so Windows line-ending conversion does not invalidate original evidence.
+## Reproduce the predictions
 
 ```sh
-python model/verify_package.py --verify model
-python predict.py --model /path/to/local_base --prompt model/prompt_local.json --adapter model/checkpoints/checkpoint-50 --data /path/to/questions.csv --output /path/to/new-predictions
+python predict.py --model base --adapter adapter --data data/validation.csv --output validation_run
+python predict.py --model base --adapter adapter --data data/test.csv --output test_run
 ```
 
-The delivered entry accepts any nonempty CSV with unique nonempty `id` and `expression` fields. Optional `answer` is used only for validation metrics; IDs and difficulty never enter the prompt. It preserves seed42/batch8/BF16/SDPA, greedy128, dual EOS, repetition penalty1.1 and the original official parser. No hidden-data hash allowlist applies to this new entry. The historical model/project/infer_fixed.py is retained unchanged for provenance; use root predict.py for fresh teacher questions.
+Use a new output directory for each run. The validation counts are in `validation_run/metrics.json`. Compare `test_run/predictions.csv` with [submission.csv](submission.csv), which contains the 600 test predictions. The [original inference script](https://github.com/nyu-zzc/nyu-dl-project2/blob/7ee0092a7e3ec76422f3f06f09585c83ecabb625/predict.py) is pinned to the submission commit.
 
-To inspect the training replay plan, run `python run_pipeline.py --model /path/to/local_base --train /path/to/train.csv --validation /path/to/validation.csv --prompt prompt_local.json --runs /path/to/new-runs --micro-batch 8` from model/. Add `--execute` only when intentionally launching real GPU training. The relocated replay has not been GPU rerun during packaging. All three SFT rounds start fresh and use cumulative own-generated train-only trajectories; GRPO follows SFT3. Only completed GRPO checkpoints were eligible.
+For a new CSV, supply unique `id` values and an `expression` column. Only the expression enters the prompt. The model generates one greedy completion per row, with a limit of 128 new tokens. The course parser expects a single `FINAL:` marker on the last nonempty line. Use `--dry-run` to check inputs and prompt lengths before loading the model.
 
-For the evidence notebook, open the root notebook from this directory; its fallback reads report_source/report_evidence.json and the matching saved figures. The builders operate on saved completed evidence and do not call a model. Original training raw/optimizer files omitted by the compact model archive remain in the experiment workspace; their original hashes and this limitation are retained in the child provenance.
+## Train from the frozen base
 
-The supplied submission is already generated; this assembler does not trigger another test run. Source-method attribution and Code/LLM assistance are disclosed in the report. Full intermediate process correctness is not implied by final-answer matching.
+```sh
+python model/run_pipeline.py --model base --train data/train.csv --validation data/validation.csv --prompt model/prompt_local.json --runs runs --micro-batch 8 --execute
+```
+
+Omit `--execute` to print the commands for all 18 stages. The pipeline writes the checkpoints under `runs/` and records the best GRPO checkpoint in `model/selection.json`.
+
+1. Sample eight completions per training question. The three collection rounds use seeds 43, 44 and 45, with temperatures 0.8, 1.0 and 1.0.
+2. Pool correct traces across rounds and keep up to three distinct solutions per expression. Train a fresh adapter for four epochs each round. The next collection uses this adapter as its teacher.
+3. Use eight more samples per question from SFT round 3 (seed 52) to estimate the success rate. GRPO samples questions most often near a 50% success rate. Each update uses eight questions and 16 completions per question.
+
+SFT and GRPO use seed 42. The learning rates are 2e-4 and 2e-5, respectively. Across the 24 layers, the query, value and output projections use rank 4 and alpha 16. The feed-forward up and down projections use rank 2 and alpha 8. This gives **995,328 trainable parameters**.
+
+## Course baselines
+
+The course starter in `model/project/official/` loads the same local snapshot. It uses the starter prompt and a 64-token limit.
+
+```sh
+python model/project/official/baseline.py predict --data data/validation.csv --output runs/base.csv
+python model/project/official/baseline.py train --data data/train.csv --output runs/starter --steps 150 --seed 42
+python model/project/official/baseline.py predict --data data/validation.csv --adapter runs/starter/adapter --output runs/starter.csv
+```
+
+The self-distillation schedule, trace filters and GRPO sampling follow [Adhyayan Verma’s implementation](https://github.com/adhyayanverma/grpo-arithmetic-lora/tree/d759a3d99a7a93ccb38744dfc92651515af0e5f1). The six demonstrations come from model completions on the course training split. Their source records are in [demonstrations.jsonl](model/demonstrations.jsonl).
